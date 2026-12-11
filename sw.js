@@ -1,4 +1,4 @@
-const CACHE_NAME = "shift-handover-v1";
+const CACHE_NAME = "shift-handover-v2";
 const STATIC_ASSETS = [
   "/",
   "/manifest.json",

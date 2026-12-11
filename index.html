@@ -842,113 +842,326 @@
       border-radius: 12px;
     }
 
-    /* Mobile FAB */
-    .mobile-fab {
+    /* Mobile-only elements hidden on Desktop */
+    .mobile-header-icons,
+    .mobile-filter-chips,
+    .mobile-line-tabs,
+    .mobile-bottom-nav,
+    .mobile-proc-chip {
       display: none;
-      position: fixed;
-      right: 16px;
-      bottom: 18px;
-      z-index: 60;
-      border: none;
-      border-radius: 999px;
-      padding: 13px 20px;
-      font-size: 0.95rem;
-      font-weight: 800;
-      font-family: inherit;
-      color: #fff;
-      background: linear-gradient(135deg, #2563eb, #1d4ed8);
-      box-shadow: 0 8px 24px rgba(37, 99, 235, 0.45);
-      cursor: pointer;
-      align-items: center;
-      gap: 6px;
     }
-    .mobile-fab:active { transform: scale(0.97); }
 
-    @media (max-width: 640px) {
+    /* Segmented Shift Control polish */
+    .date-stepper {
+      display: flex;
+      gap: 6px;
+      align-items: center;
+    }
+    .date-step-btn {
+      width: 34px;
+      height: 36px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .date-step-btn:active { transform: scale(0.95); }
+
+    /* More Action Sheet items */
+    .sheet-action {
+      width: 100%;
+      padding: 13px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      font-size: 0.94rem;
+      font-weight: 700;
+      font-family: inherit;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      cursor: pointer;
+      text-align: left;
+    }
+    .sheet-action:active { transform: scale(0.985); }
+
+    @keyframes sheetUp {
+      from { opacity: 0; transform: translateY(36px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @media (max-width: 768px) {
+      body {
+        -webkit-tap-highlight-color: transparent;
+        overscroll-behavior-y: contain;
+      }
+
+      /* Sleek Sticky Mobile App Bar */
       .topbar {
-        position: static;
-        padding: 14px 14px;
-        gap: 12px;
-      }
-      .topbar-logo { width: 36px; height: 36px; }
-      .topbar-title h1 { font-size: 1.05rem; }
-      .topbar-title p { font-size: 0.74rem; }
-      .topbar-actions {
-        display: grid;
-        grid-template-columns: 1fr 1fr;
-        width: 100%;
-        gap: 8px;
-      }
-      .topbar-actions .btn-primary {
-        grid-column: 1 / -1;
-      }
-      .topbar-actions .btn {
-        justify-content: center;
-        padding: 9px 10px;
-        font-size: 0.82rem;
-      }
-
-      .container {
-        padding: 12px 12px 92px;
-        gap: 14px;
-      }
-
-      .filter-card {
-        display: grid;
-        grid-template-columns: 1fr 1fr;
+        position: sticky;
+        top: 0;
+        padding: 10px 14px;
         gap: 10px;
-        padding: 13px;
+        backdrop-filter: blur(14px);
+        -webkit-backdrop-filter: blur(14px);
+        background: rgba(15, 23, 42, 0.92);
+        flex-wrap: nowrap;
       }
-      .filter-group { min-width: 0; }
-      .filter-group.filter-full { grid-column: 1 / -1; }
-      .filter-group input,
-      .filter-group select {
-        font-size: 15px;
-        padding: 9px 10px;
-      }
-      .shift-pills {
-        display: grid;
-        grid-template-columns: repeat(3, 1fr);
-        gap: 6px;
-      }
-      .pill {
-        padding: 9px 6px;
-        font-size: 0.78rem;
-        text-align: center;
+      .topbar-brand { gap: 10px; min-width: 0; flex: 1; }
+      .topbar-logo { width: 34px; height: 34px; border-radius: 9px; }
+      .topbar-title { min-width: 0; }
+      .topbar-title h1 {
+        font-size: 1rem;
         white-space: nowrap;
         overflow: hidden;
         text-overflow: ellipsis;
       }
-
-      .kpi-grid {
-        grid-template-columns: 1fr 1fr;
-        gap: 10px;
+      .topbar-title p {
+        font-size: 0.7rem;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
       }
-      .kpi-card { padding: 12px 13px; }
-      .kpi-label { font-size: 0.76rem; }
-      .kpi-val { font-size: 1.55rem; }
-      .kpi-sub { font-size: 0.71rem; }
+      .topbar-title .desktop-subtitle-extra { display: none; }
+      .topbar-actions { display: none !important; }
+      .mobile-header-icons {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        flex-shrink: 0;
+      }
+      .icon-btn {
+        width: 36px;
+        height: 36px;
+        border-radius: 10px;
+        border: 1px solid rgba(255, 255, 255, 0.16);
+        background: rgba(255, 255, 255, 0.1);
+        color: #fff;
+        font-size: 1rem;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+      }
+      .icon-btn:active { transform: scale(0.93); background: rgba(255,255,255,0.2); }
+
+      /* Hide redundant desktop Quick Bar on mobile (handled by bottom bar) */
+      .quick-bar { display: none !important; }
+
+      .container {
+        padding: 12px 12px calc(88px + env(safe-area-inset-bottom));
+        gap: 12px;
+      }
+
+      /* Mobile Tab Visibility */
+      body[data-mobile-tab="feed"] .process-section { display: none; }
+      body[data-mobile-tab="process"] .filter-card,
+      body[data-mobile-tab="process"] .kpi-grid,
+      body[data-mobile-tab="process"] .mobile-filter-chips,
+      body[data-mobile-tab="process"] .reports-section { display: none; }
+
+      /* Compact Mobile Filter Bar (Date + iOS Segmented Shift) */
+      .filter-card {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        padding: 12px;
+        border-radius: 14px;
+      }
+      .filter-group { min-width: 0; width: 100%; }
+      .filter-group label { display: none; }
+      .filter-group.desktop-select-group { display: none; }
+      .filter-group input[type="date"] {
+        font-size: 15px;
+        padding: 8px 10px;
+        text-align: center;
+        font-weight: 700;
+      }
+      .shift-pills {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 4px;
+        background: var(--bg);
+        padding: 4px;
+        border-radius: 11px;
+        border: 1px solid var(--border);
+      }
+      .pill {
+        border: none;
+        background: transparent;
+        padding: 8px 4px;
+        font-size: 0.8rem;
+        border-radius: 8px;
+        text-align: center;
+      }
+      .pill.active {
+        background: var(--card);
+        color: var(--text);
+        box-shadow: 0 2px 6px rgba(15, 23, 42, 0.12);
+      }
+      html[data-theme="dark"] .pill.active {
+        background: #2563eb;
+        color: #fff;
+      }
+
+      /* Ultra-Compact 4-in-1 Mini KPI Row */
+      .kpi-grid {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 7px;
+      }
+      .kpi-card {
+        padding: 10px 6px;
+        border-radius: 12px;
+        border-top-width: 3px;
+        align-items: center;
+        text-align: center;
+        gap: 2px;
+      }
+      .kpi-label {
+        font-size: 0.67rem;
+        line-height: 1.2;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        max-width: 100%;
+      }
+      .kpi-val { font-size: 1.38rem; }
+      .kpi-sub { display: none; }
+
+      /* Horizontal Scrollable Quick Filter Chips */
+      .mobile-filter-chips {
+        display: flex;
+        gap: 7px;
+        overflow-x: auto;
+        padding: 2px 2px 4px;
+        scrollbar-width: none;
+      }
+      .mobile-filter-chips::-webkit-scrollbar { display: none; }
+      .m-chip {
+        flex-shrink: 0;
+        padding: 7px 13px;
+        border-radius: 999px;
+        border: 1px solid var(--border);
+        background: var(--card);
+        color: var(--text);
+        font-size: 0.8rem;
+        font-weight: 700;
+        font-family: inherit;
+        cursor: pointer;
+        box-shadow: 0 1px 2px rgba(15,23,42,0.04);
+      }
+      .m-chip.active {
+        background: #0f172a;
+        color: #fff;
+        border-color: #0f172a;
+      }
+      html[data-theme="dark"] .m-chip.active {
+        background: #2563eb;
+        border-color: #2563eb;
+      }
+      .mobile-proc-chip {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 6px 12px;
+        border-radius: 999px;
+        background: var(--auto1-bg);
+        color: var(--auto1);
+        border: 1px solid var(--auto1-border);
+        font-size: 0.8rem;
+        font-weight: 700;
+        cursor: pointer;
+      }
+
+      /* Mobile Process Tab Switcher & Cards */
+      .mobile-line-tabs {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 4px;
+        background: var(--bg);
+        padding: 4px;
+        border-radius: 11px;
+        border: 1px solid var(--border);
+        margin-bottom: 12px;
+      }
+      .line-tab-btn {
+        border: none;
+        background: transparent;
+        color: var(--muted);
+        padding: 8px 6px;
+        border-radius: 8px;
+        font-size: 0.8rem;
+        font-weight: 700;
+        font-family: inherit;
+        cursor: pointer;
+      }
+      .line-tab-btn.active {
+        background: var(--card);
+        color: var(--text);
+        box-shadow: 0 2px 6px rgba(15, 23, 42, 0.1);
+      }
+      html[data-theme="dark"] .line-tab-btn.active {
+        background: #2563eb;
+        color: #fff;
+      }
 
       .process-section,
       .reports-section {
         padding: 14px 12px;
+        border-radius: 14px;
       }
+      .section-head { margin-bottom: 10px; }
       .section-head h2 { font-size: 0.96rem; }
-      .swimlane { padding: 11px 10px; }
+      .reports-section .section-head .btn-primary { display: none; }
+      .swimlane { padding: 11px 10px; border-radius: 12px; }
+      .swimlane-header { margin-bottom: 10px; }
+      .swimlane-header span:last-child { display: none; }
       .process-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 8px;
+        gap: 9px;
       }
       .proc-card {
-        padding: 10px;
-        min-height: 70px;
+        padding: 11px 10px;
+        min-height: 92px;
+        justify-content: space-between;
       }
-      .proc-name { font-size: 0.84rem; }
-      .proc-sub { font-size: 0.71rem; }
+      .proc-name { font-size: 0.86rem; }
+      .proc-sub { font-size: 0.72rem; }
+      .proc-add-btn {
+        width: 100%;
+        text-align: center;
+        padding: 6px 8px;
+        margin-top: 8px;
+        border-radius: 8px;
+        font-size: 0.76rem;
+        background: var(--auto1-bg);
+        color: var(--auto1);
+        border-color: var(--auto1-border);
+      }
+      .swimlane-auto2 .proc-add-btn {
+        background: var(--auto2-bg);
+        color: var(--auto2);
+        border-color: var(--auto2-border);
+      }
 
-      .report-card { padding: 13px 12px; gap: 10px; }
-      .report-body { grid-template-columns: 1fr; gap: 9px; }
-      .photo-thumb { width: 84px; height: 84px; }
+      /* Mobile Report Cards */
+      .report-card {
+        padding: 14px 12px;
+        gap: 10px;
+        border-radius: 14px;
+        box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+      }
+      .report-body { grid-template-columns: 1fr; gap: 8px; }
+      .detail-box { padding: 10px 11px; border-radius: 10px; }
+      .photo-thumb { width: 88px; height: 88px; border-radius: 10px; }
       .report-footer {
         flex-direction: column;
         align-items: stretch;
@@ -961,64 +1174,167 @@
       .report-footer .no-print .btn {
         flex: 1;
         justify-content: center;
-        padding: 9px 10px;
+        padding: 10px 10px;
+        border-radius: 10px;
       }
 
+      /* Bottom-Sheet Modals */
       .modal-backdrop {
         padding: 0;
         align-items: flex-end;
       }
       .modal {
-        border-radius: 18px 18px 0 0;
-        max-height: 92vh;
+        border-radius: 20px 20px 0 0;
+        max-height: 93vh;
+        animation: sheetUp 0.22s cubic-bezier(0.22, 1, 0.36, 1);
       }
-      .modal-body { padding: 16px 14px; }
+      .modal-head {
+        padding: 18px 16px 12px;
+        position: sticky;
+        top: 0;
+      }
+      .modal-head::before {
+        content: "";
+        position: absolute;
+        top: 7px;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 40px;
+        height: 4px;
+        border-radius: 999px;
+        background: var(--border);
+      }
+      .modal-body { padding: 14px 16px; }
       .field input,
       .field select,
       .field textarea {
         font-size: 16px;
         padding: 11px 12px;
+        border-radius: 10px;
       }
-      .sev-options {
-        grid-template-columns: 1fr 1fr;
-      }
-      .sev-opt {
-        padding: 11px 8px;
-        font-size: 0.82rem;
-      }
+      .sev-options { grid-template-columns: 1fr 1fr; }
+      .sev-opt { padding: 11px 8px; font-size: 0.84rem; }
       .modal-foot {
-        padding: 12px 14px;
+        padding: 12px 16px calc(12px + env(safe-area-inset-bottom));
       }
       .modal-foot .btn {
         flex: 1;
         justify-content: center;
-        padding: 11px 12px;
+        padding: 12px;
+        border-radius: 11px;
+        font-size: 0.92rem;
       }
 
-      .mobile-fab { display: inline-flex; }
+      /* Fixed Native-Style Bottom Navigation Bar */
+      .mobile-bottom-nav {
+        display: grid;
+        grid-template-columns: repeat(5, 1fr);
+        align-items: center;
+        position: fixed;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        z-index: 80;
+        background: rgba(255, 255, 255, 0.94);
+        backdrop-filter: blur(16px);
+        -webkit-backdrop-filter: blur(16px);
+        border-top: 1px solid var(--border);
+        padding: 6px 6px calc(6px + env(safe-area-inset-bottom));
+        box-shadow: 0 -4px 20px rgba(15, 23, 42, 0.08);
+      }
+      html[data-theme="dark"] .mobile-bottom-nav {
+        background: rgba(17, 24, 39, 0.94);
+        border-top-color: #1f2937;
+      }
+      .bnav-item {
+        background: none;
+        border: none;
+        color: var(--muted);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 2px;
+        padding: 4px 2px;
+        font-size: 0.68rem;
+        font-weight: 700;
+        font-family: inherit;
+        cursor: pointer;
+        position: relative;
+      }
+      .bnav-item .bnav-ico { font-size: 1.25rem; line-height: 1.1; }
+      .bnav-item.active { color: #2563eb; }
+      html[data-theme="dark"] .bnav-item.active { color: #60a5fa; }
+      .bnav-badge {
+        position: absolute;
+        top: 0;
+        right: 14%;
+        min-width: 17px;
+        height: 17px;
+        border-radius: 999px;
+        background: var(--critical);
+        color: #fff;
+        font-size: 0.65rem;
+        font-weight: 800;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        padding: 0 4px;
+      }
+      .bnav-center-wrap {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        margin-top: -22px;
+      }
+      .bnav-center-btn {
+        width: 52px;
+        height: 52px;
+        border-radius: 999px;
+        border: 3px solid var(--card);
+        background: linear-gradient(135deg, #2563eb, #0d9488);
+        color: #fff;
+        font-size: 1.65rem;
+        font-weight: 700;
+        line-height: 1;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        box-shadow: 0 6px 18px rgba(37, 99, 235, 0.42);
+        cursor: pointer;
+      }
+      .bnav-center-btn:active { transform: scale(0.93); }
+      .bnav-center-lbl {
+        font-size: 0.66rem;
+        font-weight: 800;
+        color: var(--text);
+        margin-top: 2px;
+      }
+
       .toast {
         left: 14px;
         right: 14px;
-        bottom: 76px;
+        bottom: calc(82px + env(safe-area-inset-bottom));
         text-align: center;
       }
     }
 
     @media print {
-      .topbar-actions, .filter-card, .no-print, .btn, .toast, .mobile-fab { display: none !important; }
+      .topbar-actions, .mobile-header-icons, .mobile-bottom-nav, .mobile-filter-chips, .filter-card, .no-print, .btn, .toast { display: none !important; }
       body { background: #fff; }
       .container { max-width: 100%; padding: 0; }
       .report-card { break-inside: avoid; }
     }
   </style>
 </head>
-<body>
+<body data-mobile-tab="feed">
   <header class="topbar">
     <div class="topbar-brand">
       <img src="/icon-192.png" alt="Logo" class="topbar-logo" />
       <div class="topbar-title">
-        <h1>ระบบรายงานปัญหาต่อกะ (Shift Handover)</h1>
-        <p><span class="status-dot"></span> IEE VitaSense • Automation 1 &amp; Automation 2 | <span id="lanInfo">กำลังเชื่อมต่อ...</span></p>
+        <h1>รายงานปัญหาต่อกะ <span class="desktop-subtitle-extra">(Shift Handover)</span></h1>
+        <p><span class="status-dot"></span> Automation 1 &amp; 2 <span class="desktop-subtitle-extra">| <span id="lanInfo">กำลังเชื่อมต่อ...</span></span></p>
       </div>
     </div>
     <div class="topbar-actions">
@@ -1027,6 +1343,10 @@
       <button class="btn btn-dark-outline" id="themeToggleBtn" onclick="toggleTheme()">🌙 โหมดมืด</button>
       <button class="btn btn-dark-outline" onclick="exportCsv()">⬇ Export Excel (CSV)</button>
       <button class="btn btn-dark-outline" onclick="window.print()">🖨 พิมพ์ใบส่งต่อกะ</button>
+    </div>
+    <div class="mobile-header-icons">
+      <button class="icon-btn" id="mobileThemeBtn" onclick="toggleTheme()" title="สลับโหมดมืด/สว่าง">🌙</button>
+      <button class="icon-btn" onclick="openMobileModal()" title="QR มือถือ / ติดตั้งแอป">📱</button>
     </div>
   </header>
 
@@ -1050,10 +1370,11 @@
     <section class="filter-card">
       <div class="filter-group filter-full">
         <label>วันที่ (Production Date)</label>
-        <div style="display:flex; gap:6px; align-items:center;">
+        <div class="date-stepper">
+          <button type="button" class="date-step-btn" onclick="stepDate(-1)" title="วันก่อนหน้า">◀</button>
           <input type="date" id="filterDate" style="flex:1;" onchange="loadReports()" />
-          <button class="btn btn-outline btn-sm" onclick="setToday()">วันนี้</button>
-          <button class="btn btn-outline btn-sm" onclick="setYesterday()">เมื่อวาน</button>
+          <button type="button" class="date-step-btn" onclick="stepDate(1)" title="วันถัดไป">▶</button>
+          <button type="button" class="btn btn-outline btn-sm" onclick="setToday()">วันนี้</button>
         </div>
       </div>
 
@@ -1066,7 +1387,7 @@
         </div>
       </div>
 
-      <div class="filter-group">
+      <div class="filter-group desktop-select-group">
         <label>ระดับปัญหา</label>
         <select id="filterSeverity" onchange="renderAll()">
           <option value="ALL">ทุกระดับ</option>
@@ -1077,7 +1398,7 @@
         </select>
       </div>
 
-      <div class="filter-group">
+      <div class="filter-group desktop-select-group">
         <label>สถานะส่งต่อกะ</label>
         <select id="filterStatus" onchange="renderAll()">
           <option value="ALL">ทุกสถานะ</option>
@@ -1091,52 +1412,67 @@
     <!-- KPIs -->
     <section class="kpi-grid">
       <div class="kpi-card">
-        <span class="kpi-label">📋 ปัญหาทั้งหมดในกะ/วันที่เลือก</span>
+        <span class="kpi-label">📋 ทั้งหมด</span>
         <span class="kpi-val" id="kpiTotal">0</span>
         <span class="kpi-sub" id="kpiDateLabel">-</span>
       </div>
       <div class="kpi-card kpi-crit">
-        <span class="kpi-label">🚨 ระดับวิกฤต / สูง</span>
+        <span class="kpi-label">🚨 วิกฤต/สูง</span>
         <span class="kpi-val" style="color:var(--critical)" id="kpiHigh">0</span>
         <span class="kpi-sub">ต้องเร่งติดตามเป็นพิเศษ</span>
       </div>
       <div class="kpi-card kpi-pend">
-        <span class="kpi-label">⏳ ส่งต่อกะหน้า / รอติดตาม</span>
+        <span class="kpi-label">⏳ ค้างส่งต่อ</span>
         <span class="kpi-val" style="color:var(--high)" id="kpiPending">0</span>
         <span class="kpi-sub">ยังไม่ได้ปิดงาน</span>
       </div>
       <div class="kpi-card kpi-done">
-        <span class="kpi-label">✅ แก้ไขจบแล้ว</span>
+        <span class="kpi-label">✅ จบแล้ว</span>
         <span class="kpi-val" style="color:var(--resolved)" id="kpiResolved">0</span>
         <span class="kpi-sub">ปิดงานเรียบร้อย</span>
       </div>
     </section>
 
+    <!-- Mobile Horizontal Filter Chips -->
+    <div class="mobile-filter-chips no-print" id="mobileChips">
+      <button type="button" class="m-chip active" data-mchip="ALL" onclick="applyMobileChip('ALL')">ทั้งหมด</button>
+      <button type="button" class="m-chip" data-mchip="OPEN" onclick="applyMobileChip('OPEN')">⏳ รอติดตาม</button>
+      <button type="button" class="m-chip" data-mchip="CRITICAL" onclick="applyMobileChip('CRITICAL')">🔴 วิกฤต</button>
+      <button type="button" class="m-chip" data-mchip="HIGH" onclick="applyMobileChip('HIGH')">🟠 สูง</button>
+      <button type="button" class="m-chip" data-mchip="RESOLVED" onclick="applyMobileChip('RESOLVED')">✅ จบแล้ว</button>
+    </div>
+
     <!-- Interactive Process Map -->
     <section class="process-section">
       <div class="section-head">
-        <h2>🏭 แผนผัง Process (คลิกที่ Process เพื่อกรองดูปัญหา หรือกดแจ้งปัญหาเฉพาะจุด)</h2>
+        <h2>🏭 แผนผัง Process</h2>
         <div style="display:flex; gap:8px; align-items:center;">
           <span id="selectedProcessLabel" style="font-size:0.84rem; color:var(--muted);">แสดงทุก Process</span>
           <button class="btn btn-outline btn-sm" id="clearProcBtn" style="display:none;" onclick="clearProcessFilter()">แสดงทั้งหมด</button>
-          <button class="btn btn-teal btn-sm" id="reportThisProcBtn" style="display:none;" onclick="openCreateForSelected()">+ แจ้งปัญหา Process นี้</button>
+          <button class="btn btn-teal btn-sm" id="reportThisProcBtn" style="display:none;" onclick="openCreateForSelected()">+ แจ้ง Process นี้</button>
         </div>
       </div>
 
+      <div class="mobile-line-tabs no-print" id="mobileLineTabs">
+        <button type="button" class="line-tab-btn active" data-line="ALL" onclick="selectMobileLine('ALL')">ทั้งหมด (16)</button>
+        <button type="button" class="line-tab-btn" data-line="AUTO1" onclick="selectMobileLine('AUTO1')">Auto 1 (5)</button>
+        <button type="button" class="line-tab-btn" data-line="AUTO2" onclick="selectMobileLine('AUTO2')">Auto 2 (11)</button>
+      </div>
+
       <!-- Automation 1 -->
-      <div class="swimlane swimlane-auto1">
+      <div class="swimlane swimlane-auto1" id="laneAuto1">
         <div class="swimlane-header">
           <span class="lane-badge auto1">AUTOMATION 1 : PCBA Test &amp; Cutting (CT: 17.5s)</span>
-          <span style="font-size:0.78rem; color:#1e40af;">From SMT → ทดสอบวงจร &amp; ตัดแยกบอร์ด → ส่งต่อ Automation 2</span>
+          <span style="font-size:0.78rem; color:var(--auto1);">From SMT → ทดสอบวงจร &amp; ตัดแยกบอร์ด → ส่งต่อ Automation 2</span>
         </div>
         <div class="process-grid" id="gridAuto1"></div>
       </div>
 
       <!-- Automation 2 -->
-      <div class="swimlane swimlane-auto2">
+      <div class="swimlane swimlane-auto2" id="laneAuto2">
         <div class="swimlane-header">
           <span class="lane-badge auto2">AUTOMATION 2 : Backend ECU Assembly &amp; Test (CT: 20.3s)</span>
-          <span style="font-size:0.78rem; color:#115e59;">ประกอบตัวเรือน ECU &amp; ทดสอบรั่วซึม → ส่งต่อ EOL 3 / EOL 4</span>
+          <span style="font-size:0.78rem; color:var(--auto2);">ประกอบตัวเรือน ECU &amp; ทดสอบรั่วซึม → ส่งต่อ EOL 3 / EOL 4</span>
         </div>
         <div class="process-grid" id="gridAuto2"></div>
       </div>
@@ -1145,8 +1481,11 @@
     <!-- Reports List -->
     <section class="reports-section">
       <div class="section-head">
-        <h2>📝 รายการรายงานปัญหาต่อกะ (<span id="listCount">0</span> รายการ)</h2>
-        <button class="btn btn-primary btn-sm no-print" onclick="openCreateModal()">+ เพิ่มรายงานปัญหา</button>
+        <h2>📝 รายงานต่อกะ (<span id="listCount">0</span>)</h2>
+        <div style="display:flex; gap:8px; align-items:center;">
+          <button type="button" class="mobile-proc-chip" id="mobileActiveProcChip" style="display:none;" onclick="clearProcessFilter()"></button>
+          <button class="btn btn-primary btn-sm no-print" onclick="openCreateModal()">+ เพิ่มรายงานปัญหา</button>
+        </div>
       </div>
       <div class="report-list" id="reportList"></div>
     </section>
@@ -1347,8 +1686,56 @@
     </div>
   </div>
 
-  <!-- Mobile Floating Action Button -->
-  <button class="mobile-fab" onclick="openCreateModal()">+ แจ้งปัญหา</button>
+  <!-- Mobile More Action Sheet -->
+  <div class="modal-backdrop" id="moreSheet" onclick="if(event.target===this) closeMoreSheet()">
+    <div class="modal" style="max-width:460px;">
+      <div class="modal-head">
+        <h3>⚙️ เมนูเพิ่มเติม</h3>
+        <button class="modal-close" onclick="closeMoreSheet()">&times;</button>
+      </div>
+      <div class="modal-body" style="gap:10px;">
+        <button type="button" class="sheet-action" onclick="closeMoreSheet(); openMobileModal();">
+          <span>📱 สแกน QR / ติดตั้งแอปบนมือถือ</span><span>›</span>
+        </button>
+        <button type="button" class="sheet-action" onclick="closeMoreSheet(); exportCsv();">
+          <span>⬇ ดาวน์โหลดรายงาน Excel (CSV)</span><span>›</span>
+        </button>
+        <button type="button" class="sheet-action" onclick="closeMoreSheet(); window.print();">
+          <span>🖨 พิมพ์ใบส่งต่อกะ</span><span>›</span>
+        </button>
+        <button type="button" class="sheet-action" onclick="toggleTheme(); closeMoreSheet();">
+          <span id="sheetThemeLabel">🌙 สลับเป็นโหมดมืด</span><span>›</span>
+        </button>
+        <div style="text-align:center; font-size:0.78rem; color:var(--muted); padding-top:4px;" id="sheetLanInfo">-</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Mobile Native-Style Bottom Navigation Bar -->
+  <nav class="mobile-bottom-nav no-print" aria-label="เมนูหลักมือถือ">
+    <button type="button" class="bnav-item active" id="bnavFeed" onclick="switchMobileTab('feed')">
+      <span class="bnav-ico">📋</span>
+      <span>รายการ</span>
+      <span class="bnav-badge" id="bnavPendingBadge" style="display:none;">0</span>
+    </button>
+    <button type="button" class="bnav-item" id="bnavProcess" onclick="switchMobileTab('process')">
+      <span class="bnav-ico">🏭</span>
+      <span>Process</span>
+    </button>
+    <div class="bnav-center-wrap">
+      <button type="button" class="bnav-center-btn" onclick="openCreateModal()" aria-label="แจ้งปัญหาใหม่">＋</button>
+      <span class="bnav-center-lbl">แจ้งปัญหา</span>
+    </div>
+    <label class="bnav-item" style="margin:0;">
+      <span class="bnav-ico">📷</span>
+      <span>ถ่ายแจ้ง</span>
+      <input type="file" accept="image/*" capture="environment" multiple hidden onchange="quickCameraReport(this.files); this.value='';" />
+    </label>
+    <button type="button" class="bnav-item" onclick="openMoreSheet()">
+      <span class="bnav-ico">⋯</span>
+      <span>เพิ่มเติม</span>
+    </button>
+  </nav>
 
   <!-- Toast -->
   <div class="toast" id="toast"></div>
@@ -1461,9 +1848,13 @@
         const data = await res.json();
         const portPart = data.port || location.port || 8090;
         currentLanUrl = data.lanUrl || `http://${data.lanIp}:${portPart}`;
-        document.getElementById("lanInfo").textContent = `Server มือถือ: ${currentLanUrl}`;
+        const lanEl = document.getElementById("lanInfo");
+        if (lanEl) lanEl.textContent = `Server มือถือ: ${currentLanUrl}`;
+        const sheetLan = document.getElementById("sheetLanInfo");
+        if (sheetLan) sheetLan.textContent = `Server: ${currentLanUrl}`;
       } catch {
-        document.getElementById("lanInfo").textContent = "เชื่อมต่อเซิร์ฟเวอร์ไม่ได้";
+        const lanEl = document.getElementById("lanInfo");
+        if (lanEl) lanEl.textContent = "เชื่อมต่อเซิร์ฟเวอร์ไม่ได้";
       }
     }
 
@@ -1523,11 +1914,65 @@
       renderAll();
     }
 
+    let activeMobileChip = "ALL";
+
+    function stepDate(delta) {
+      const inp = document.getElementById("filterDate");
+      const base = inp.value ? new Date(inp.value + "T12:00:00") : new Date();
+      base.setDate(base.getDate() + delta);
+      const y = base.getFullYear();
+      const m = String(base.getMonth() + 1).padStart(2, "0");
+      const d = String(base.getDate()).padStart(2, "0");
+      inp.value = `${y}-${m}-${d}`;
+      loadReports();
+    }
+
+    function switchMobileTab(tab) {
+      document.body.setAttribute("data-mobile-tab", tab);
+      document.getElementById("bnavFeed")?.classList.toggle("active", tab === "feed");
+      document.getElementById("bnavProcess")?.classList.toggle("active", tab === "process");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function selectMobileLine(line) {
+      document.querySelectorAll("#mobileLineTabs .line-tab-btn").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.line === line);
+      });
+      const l1 = document.getElementById("laneAuto1");
+      const l2 = document.getElementById("laneAuto2");
+      if (l1) l1.style.display = (line === "ALL" || line === "AUTO1") ? "" : "none";
+      if (l2) l2.style.display = (line === "ALL" || line === "AUTO2") ? "" : "none";
+    }
+
+    function applyMobileChip(chip) {
+      activeMobileChip = chip;
+      document.querySelectorAll("#mobileChips .m-chip").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.mchip === chip);
+      });
+      const sevSel = document.getElementById("filterSeverity");
+      const stSel = document.getElementById("filterStatus");
+      sevSel.value = "ALL";
+      stSel.value = "ALL";
+      if (chip === "CRITICAL") sevSel.value = "critical";
+      else if (chip === "HIGH") sevSel.value = "high";
+      else if (chip === "RESOLVED") stSel.value = "resolved";
+      renderAll();
+    }
+
+    function openMoreSheet() {
+      document.getElementById("moreSheet").classList.add("open");
+    }
+
+    function closeMoreSheet() {
+      document.getElementById("moreSheet").classList.remove("open");
+    }
+
     function getFilteredItems() {
       const sev = document.getElementById("filterSeverity").value;
       const st = document.getElementById("filterStatus").value;
       return allItems.filter(it => {
         if (selectedProcessId && it.process_id !== selectedProcessId) return false;
+        if (activeMobileChip === "OPEN" && it.status === "resolved") return false;
         if (sev !== "ALL" && it.severity !== sev) return false;
         if (st !== "ALL" && it.status !== st) return false;
         return true;
@@ -1546,8 +1991,14 @@
       document.getElementById("kpiDateLabel").textContent = `${dateVal} • ${shiftTxt}`;
       document.getElementById("kpiTotal").textContent = allItems.length;
       document.getElementById("kpiHigh").textContent = allItems.filter(x => x.severity === "critical" || x.severity === "high").length;
-      document.getElementById("kpiPending").textContent = allItems.filter(x => x.status !== "resolved").length;
+      const pendingCount = allItems.filter(x => x.status !== "resolved").length;
+      document.getElementById("kpiPending").textContent = pendingCount;
       document.getElementById("kpiResolved").textContent = allItems.filter(x => x.status === "resolved").length;
+      const bnavBadge = document.getElementById("bnavPendingBadge");
+      if (bnavBadge) {
+        bnavBadge.textContent = pendingCount;
+        bnavBadge.style.display = pendingCount > 0 ? "inline-flex" : "none";
+      }
     }
 
     function renderProcessGrids() {
@@ -1592,7 +2043,15 @@
         document.getElementById("selectedProcessLabel").textContent = `กำลังกรอง: ${proc.name}`;
         document.getElementById("clearProcBtn").style.display = "inline-flex";
         document.getElementById("reportThisProcBtn").style.display = "inline-flex";
+        const mChip = document.getElementById("mobileActiveProcChip");
+        if (mChip) {
+          mChip.textContent = `⚙️ ${proc.name} ×`;
+          mChip.style.display = "inline-flex";
+        }
         renderAll();
+        if (window.innerWidth <= 768) {
+          switchMobileTab("feed");
+        }
       }
     }
 
@@ -1601,6 +2060,8 @@
       document.getElementById("selectedProcessLabel").textContent = "แสดงทุก Process";
       document.getElementById("clearProcBtn").style.display = "none";
       document.getElementById("reportThisProcBtn").style.display = "none";
+      const mChip = document.getElementById("mobileActiveProcChip");
+      if (mChip) mChip.style.display = "none";
       renderAll();
     }
 
@@ -1625,7 +2086,7 @@
           <div class="report-top">
             <div class="report-badges">
               <span class="badge ${lineBadgeCls}">${escapeHtml(it.line_name)}</span>
-              <span class="badge" style="background:#f1f5f9; color:#0f172a;">⚙️ ${escapeHtml(it.process_name)}</span>
+              <span class="badge" style="background:var(--bg); color:var(--text); border:1px solid var(--border);">⚙️ ${escapeHtml(it.process_name)}</span>
               <span class="badge badge-sev-${it.severity}">${SEV_LABELS[it.severity] || it.severity}</span>
               <span class="badge badge-status-${it.status}">${STATUS_LABELS[it.status] || it.status}</span>
             </div>
@@ -1899,6 +2360,10 @@
       localStorage.setItem("handover_theme", theme);
       const btn = document.getElementById("themeToggleBtn");
       if (btn) btn.textContent = theme === "dark" ? "☀️ โหมดสว่าง" : "🌙 โหมดมืด";
+      const mBtn = document.getElementById("mobileThemeBtn");
+      if (mBtn) mBtn.textContent = theme === "dark" ? "☀️" : "🌙";
+      const sLbl = document.getElementById("sheetThemeLabel");
+      if (sLbl) sLbl.textContent = theme === "dark" ? "☀️ สลับเป็นโหมดสว่าง" : "🌙 สลับเป็นโหมดมืด";
       const meta = document.querySelector('meta[name="theme-color"]');
       if (meta) meta.setAttribute("content", theme === "dark" ? "#0b1120" : "#0f172a");
     }
