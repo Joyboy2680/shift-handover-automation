@@ -1,0 +1,1419 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ระบบรายงานปัญหาต่อกะ | Automation 1 &amp; 2</title>
+  <link rel="manifest" href="/manifest.json" />
+  <meta name="theme-color" content="#0f172a" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <link rel="apple-touch-icon" href="/icon-192.png" />
+  <link rel="icon" type="image/png" href="/icon-192.png" />
+  <script src="/qr.js"></script>
+  <style>
+    :root {
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --auto1: #2563eb;
+      --auto1-bg: #eff6ff;
+      --auto1-border: #bfdbfe;
+      --auto2: #0d9488;
+      --auto2-bg: #f0fdfa;
+      --auto2-border: #99f6e4;
+      --critical: #dc2626;
+      --critical-bg: #fef2f2;
+      --high: #ea580c;
+      --high-bg: #fff7ed;
+      --medium: #ca8a04;
+      --medium-bg: #fefce8;
+      --low: #0284c7;
+      --low-bg: #f0f9ff;
+      --resolved: #16a34a;
+      --resolved-bg: #f0fdf4;
+      --shadow: 0 1px 3px rgba(15, 23, 42, 0.08), 0 1px 2px rgba(15, 23, 42, 0.04);
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Segoe UI", Tahoma, "Noto Sans Thai", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+
+    /* Top Header */
+    .topbar {
+      background: #0f172a;
+      color: #fff;
+      padding: 14px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+    }
+    .topbar-title h1 {
+      margin: 0;
+      font-size: 1.15rem;
+      font-weight: 700;
+      letter-spacing: 0.2px;
+    }
+    .topbar-title p {
+      margin: 2px 0 0;
+      font-size: 0.8rem;
+      color: #94a3b8;
+    }
+    .topbar-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .btn {
+      border: 1px solid transparent;
+      border-radius: 8px;
+      padding: 8px 14px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.15s ease;
+      font-family: inherit;
+    }
+    .btn:active { transform: translateY(1px); }
+    .btn-primary { background: #2563eb; color: #fff; }
+    .btn-primary:hover { background: #1d4ed8; }
+    .btn-teal { background: #0d9488; color: #fff; }
+    .btn-teal:hover { background: #0f766e; }
+    .btn-outline { background: #fff; color: var(--text); border-color: var(--border); }
+    .btn-outline:hover { background: #f8fafc; }
+    .btn-dark-outline { background: rgba(255,255,255,0.1); color: #fff; border-color: rgba(255,255,255,0.2); }
+    .btn-dark-outline:hover { background: rgba(255,255,255,0.18); }
+    .btn-danger { background: #fee2e2; color: #b91c1c; border-color: #fecaca; }
+    .btn-danger:hover { background: #fecaca; }
+    .btn-sm { padding: 5px 10px; font-size: 0.8rem; }
+
+    .container {
+      max-width: 1360px;
+      margin: 0 auto;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    /* Filter Bar */
+    .filter-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 16px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: flex-end;
+    }
+    .filter-group {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      min-width: 150px;
+    }
+    .filter-group label {
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--muted);
+      text-transform: uppercase;
+    }
+    .filter-group input,
+    .filter-group select {
+      padding: 8px 10px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 0.88rem;
+      font-family: inherit;
+      background: #fff;
+      color: var(--text);
+    }
+    .shift-pills {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .pill {
+      padding: 7px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: #f8fafc;
+      color: var(--text);
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .pill.active {
+      background: #0f172a;
+      color: #fff;
+      border-color: #0f172a;
+    }
+
+    /* KPI Row */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 12px;
+    }
+    .kpi-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 16px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .kpi-label { font-size: 0.8rem; color: var(--muted); font-weight: 600; }
+    .kpi-val { font-size: 1.75rem; font-weight: 800; line-height: 1.1; }
+    .kpi-sub { font-size: 0.75rem; color: var(--muted); }
+
+    /* Process Map */
+    .process-section {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      box-shadow: var(--shadow);
+    }
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .section-head h2 {
+      margin: 0;
+      font-size: 1rem;
+      font-weight: 700;
+    }
+    .swimlane {
+      border-radius: 10px;
+      padding: 12px;
+      margin-bottom: 12px;
+    }
+    .swimlane:last-child { margin-bottom: 0; }
+    .swimlane-auto1 {
+      background: var(--auto1-bg);
+      border: 1px solid var(--auto1-border);
+    }
+    .swimlane-auto2 {
+      background: var(--auto2-bg);
+      border: 1px solid var(--auto2-border);
+    }
+    .swimlane-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .lane-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: #fff;
+    }
+    .lane-badge.auto1 { background: var(--auto1); }
+    .lane-badge.auto2 { background: var(--auto2); }
+
+    .process-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(165px, 1fr));
+      gap: 8px;
+    }
+    .proc-card {
+      background: #fff;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      padding: 10px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+    .proc-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 4px 10px rgba(15, 23, 42, 0.08);
+    }
+    .proc-card.selected {
+      border-color: #0f172a;
+      box-shadow: 0 0 0 2px rgba(15, 23, 42, 0.18);
+    }
+    .proc-card.has-critical { border-color: var(--critical); background: #fffafa; }
+    .proc-card.has-high { border-color: var(--high); }
+    .proc-num { font-size: 0.72rem; font-weight: 700; color: var(--muted); }
+    .proc-name { font-size: 0.86rem; font-weight: 700; color: var(--text); }
+    .proc-sub { font-size: 0.74rem; color: var(--muted); }
+    .proc-count {
+      position: absolute;
+      top: 8px;
+      right: 8px;
+      min-width: 22px;
+      height: 22px;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0 6px;
+      color: #fff;
+      background: #64748b;
+    }
+    .proc-count.c-critical { background: var(--critical); }
+    .proc-count.c-high { background: var(--high); }
+    .proc-count.c-medium { background: var(--medium); }
+    .proc-count.c-low { background: var(--low); }
+
+    /* Report List */
+    .reports-section {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      box-shadow: var(--shadow);
+    }
+    .report-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .report-card {
+      border: 1px solid var(--border);
+      border-left: 5px solid #94a3b8;
+      border-radius: 10px;
+      padding: 14px;
+      background: #fff;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .report-card.sev-critical { border-left-color: var(--critical); }
+    .report-card.sev-high { border-left-color: var(--high); }
+    .report-card.sev-medium { border-left-color: var(--medium); }
+    .report-card.sev-low { border-left-color: var(--low); }
+
+    .report-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+    }
+    .report-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+    }
+    .badge {
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .badge-auto1 { background: var(--auto1-bg); color: var(--auto1); border: 1px solid var(--auto1-border); }
+    .badge-auto2 { background: var(--auto2-bg); color: var(--auto2); border: 1px solid var(--auto2-border); }
+    .badge-sev-critical { background: var(--critical-bg); color: var(--critical); }
+    .badge-sev-high { background: var(--high-bg); color: var(--high); }
+    .badge-sev-medium { background: var(--medium-bg); color: var(--medium); }
+    .badge-sev-low { background: var(--low-bg); color: var(--low); }
+    .badge-status-resolved { background: var(--resolved-bg); color: var(--resolved); }
+    .badge-status-monitoring { background: #fef3c7; color: #b45309; }
+    .badge-status-pending { background: #fee2e2; color: #b91c1c; }
+
+    .report-body {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 12px;
+    }
+    .detail-box {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px 12px;
+    }
+    .detail-box h4 {
+      margin: 0 0 4px;
+      font-size: 0.78rem;
+      color: var(--muted);
+      font-weight: 700;
+    }
+    .detail-box p {
+      margin: 0;
+      font-size: 0.9rem;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+
+    .photo-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .photo-thumb {
+      width: 96px;
+      height: 96px;
+      object-fit: cover;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      cursor: zoom-in;
+    }
+    .report-footer {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      padding-top: 8px;
+      border-top: 1px dashed var(--border);
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.55);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 100;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      background: #fff;
+      border-radius: 14px;
+      width: 100%;
+      max-width: 680px;
+      max-height: 92vh;
+      overflow-y: auto;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.25);
+      display: flex;
+      flex-direction: column;
+    }
+    .modal-head {
+      padding: 14px 18px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      background: #fff;
+      z-index: 2;
+    }
+    .modal-head h3 { margin: 0; font-size: 1.05rem; }
+    .modal-close {
+      background: none;
+      border: none;
+      font-size: 1.4rem;
+      cursor: pointer;
+      color: var(--muted);
+      line-height: 1;
+    }
+    .modal-body {
+      padding: 16px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .form-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 10px;
+    }
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .field label {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+    .field input,
+    .field select,
+    .field textarea {
+      padding: 9px 11px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 0.9rem;
+      font-family: inherit;
+      width: 100%;
+    }
+    .field textarea { min-height: 82px; resize: vertical; }
+
+    .sev-options {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+      gap: 8px;
+    }
+    .sev-opt {
+      border: 1.5px solid var(--border);
+      border-radius: 8px;
+      padding: 8px 10px;
+      cursor: pointer;
+      font-size: 0.82rem;
+      font-weight: 700;
+      text-align: center;
+      background: #fff;
+    }
+    .sev-opt input { display: none; }
+    .sev-opt.selected-critical { border-color: var(--critical); background: var(--critical-bg); color: var(--critical); }
+    .sev-opt.selected-high { border-color: var(--high); background: var(--high-bg); color: var(--high); }
+    .sev-opt.selected-medium { border-color: var(--medium); background: var(--medium-bg); color: var(--medium); }
+    .sev-opt.selected-low { border-color: var(--low); background: var(--low-bg); color: var(--low); }
+
+    .photo-preview-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 6px;
+    }
+    .preview-item {
+      position: relative;
+      width: 88px;
+      height: 88px;
+    }
+    .preview-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+    }
+    .preview-remove {
+      position: absolute;
+      top: -6px;
+      right: -6px;
+      width: 22px;
+      height: 22px;
+      border-radius: 999px;
+      background: #dc2626;
+      color: #fff;
+      border: none;
+      font-weight: 700;
+      cursor: pointer;
+      line-height: 1;
+    }
+
+    .modal-foot {
+      padding: 12px 18px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+      background: #f8fafc;
+      position: sticky;
+      bottom: 0;
+    }
+
+    /* Lightbox */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.85);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 200;
+      padding: 20px;
+    }
+    .lightbox.open { display: flex; }
+    .lightbox img {
+      max-width: 95vw;
+      max-height: 90vh;
+      border-radius: 8px;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 36px 16px;
+      color: var(--muted);
+    }
+
+    @media print {
+      .topbar-actions, .filter-card, .no-print, .btn { display: none !important; }
+      body { background: #fff; }
+      .container { max-width: 100%; padding: 0; }
+      .report-card { break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-title">
+      <h1>📋 ระบบรายงานปัญหาต่อกะ (Shift Handover)</h1>
+      <p>IEE VitaSense • Automation 1 &amp; Automation 2 | <span id="lanInfo">กำลังเชื่อมต่อ...</span></p>
+    </div>
+    <div class="topbar-actions">
+      <button class="btn btn-primary" onclick="openCreateModal()">+ แจ้งปัญหาใหม่</button>
+      <button class="btn btn-teal" onclick="openMobileModal()">📱 มือถือ / ติดตั้งแอป</button>
+      <button class="btn btn-dark-outline" onclick="exportCsv()">⬇ Export Excel (CSV)</button>
+      <button class="btn btn-dark-outline" onclick="window.print()">🖨 พิมพ์ใบส่งต่อกะ</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Filter Bar -->
+    <section class="filter-card">
+      <div class="filter-group">
+        <label>วันที่ (Production Date)</label>
+        <div style="display:flex; gap:6px;">
+          <input type="date" id="filterDate" onchange="loadReports()" />
+          <button class="btn btn-outline btn-sm" onclick="setToday()">วันนี้</button>
+          <button class="btn btn-outline btn-sm" onclick="setYesterday()">เมื่อวาน</button>
+        </div>
+      </div>
+
+      <div class="filter-group">
+        <label>กะการทำงาน (Shift)</label>
+        <div class="shift-pills" id="shiftPills">
+          <button class="pill" data-shift="ALL" onclick="selectShift('ALL')">ทั้งหมด</button>
+          <button class="pill" data-shift="MORNING" onclick="selectShift('MORNING')">☀️ กะเช้า (07:00–19:00)</button>
+          <button class="pill" data-shift="NIGHT" onclick="selectShift('NIGHT')">🌙 กะดึก (19:00–07:00)</button>
+        </div>
+      </div>
+
+      <div class="filter-group">
+        <label>ระดับปัญหา</label>
+        <select id="filterSeverity" onchange="renderAll()">
+          <option value="ALL">ทุกระดับ</option>
+          <option value="critical">🔴 วิกฤต (Critical)</option>
+          <option value="high">🟠 สูง (High)</option>
+          <option value="medium">🟡 ปานกลาง (Medium)</option>
+          <option value="low">🔵 ต่ำ (Low)</option>
+        </select>
+      </div>
+
+      <div class="filter-group">
+        <label>สถานะส่งต่อกะ</label>
+        <select id="filterStatus" onchange="renderAll()">
+          <option value="ALL">ทุกสถานะ</option>
+          <option value="pending">⏳ ยังไม่จบ / ส่งต่อกะหน้า</option>
+          <option value="monitoring">🔧 แก้ไขชั่วคราว / เฝ้าระวัง</option>
+          <option value="resolved">✅ แก้ไขจบแล้ว</option>
+        </select>
+      </div>
+    </section>
+
+    <!-- KPIs -->
+    <section class="kpi-grid">
+      <div class="kpi-card">
+        <span class="kpi-label">ปัญหาทั้งหมดในกะ/วันที่เลือก</span>
+        <span class="kpi-val" id="kpiTotal">0</span>
+        <span class="kpi-sub" id="kpiDateLabel">-</span>
+      </div>
+      <div class="kpi-card">
+        <span class="kpi-label">ระดับวิกฤต / สูง</span>
+        <span class="kpi-val" style="color:var(--critical)" id="kpiHigh">0</span>
+        <span class="kpi-sub">ต้องเร่งติดตามเป็นพิเศษ</span>
+      </div>
+      <div class="kpi-card">
+        <span class="kpi-label">ส่งต่อกะหน้า / รอติดตาม</span>
+        <span class="kpi-val" style="color:var(--high)" id="kpiPending">0</span>
+        <span class="kpi-sub">ยังไม่ได้ปิดงาน</span>
+      </div>
+      <div class="kpi-card">
+        <span class="kpi-label">แก้ไขจบแล้ว</span>
+        <span class="kpi-val" style="color:var(--resolved)" id="kpiResolved">0</span>
+        <span class="kpi-sub">ปิดงานเรียบร้อย</span>
+      </div>
+    </section>
+
+    <!-- Interactive Process Map -->
+    <section class="process-section">
+      <div class="section-head">
+        <h2>🏭 แผนผัง Process (คลิกที่ Process เพื่อกรองดูปัญหา หรือกดแจ้งปัญหาเฉพาะจุด)</h2>
+        <div style="display:flex; gap:8px; align-items:center;">
+          <span id="selectedProcessLabel" style="font-size:0.84rem; color:var(--muted);">แสดงทุก Process</span>
+          <button class="btn btn-outline btn-sm" id="clearProcBtn" style="display:none;" onclick="clearProcessFilter()">แสดงทั้งหมด</button>
+          <button class="btn btn-teal btn-sm" id="reportThisProcBtn" style="display:none;" onclick="openCreateForSelected()">+ แจ้งปัญหา Process นี้</button>
+        </div>
+      </div>
+
+      <!-- Automation 1 -->
+      <div class="swimlane swimlane-auto1">
+        <div class="swimlane-header">
+          <span class="lane-badge auto1">AUTOMATION 1 : PCBA Test &amp; Cutting (CT: 17.5s)</span>
+          <span style="font-size:0.78rem; color:#1e40af;">From SMT → ทดสอบวงจร &amp; ตัดแยกบอร์ด → ส่งต่อ Automation 2</span>
+        </div>
+        <div class="process-grid" id="gridAuto1"></div>
+      </div>
+
+      <!-- Automation 2 -->
+      <div class="swimlane swimlane-auto2">
+        <div class="swimlane-header">
+          <span class="lane-badge auto2">AUTOMATION 2 : Backend ECU Assembly &amp; Test (CT: 20.3s)</span>
+          <span style="font-size:0.78rem; color:#115e59;">ประกอบตัวเรือน ECU &amp; ทดสอบรั่วซึม → ส่งต่อ EOL 3 / EOL 4</span>
+        </div>
+        <div class="process-grid" id="gridAuto2"></div>
+      </div>
+    </section>
+
+    <!-- Reports List -->
+    <section class="reports-section">
+      <div class="section-head">
+        <h2>📝 รายการรายงานปัญหาต่อกะ (<span id="listCount">0</span> รายการ)</h2>
+        <button class="btn btn-primary btn-sm no-print" onclick="openCreateModal()">+ เพิ่มรายงานปัญหา</button>
+      </div>
+      <div class="report-list" id="reportList"></div>
+    </section>
+  </main>
+
+  <!-- Create Report Modal -->
+  <div class="modal-backdrop" id="createModal">
+    <div class="modal">
+      <div class="modal-head">
+        <h3>📝 บันทึกรายงานปัญหาต่อกะ</h3>
+        <button class="modal-close" onclick="closeCreateModal()">&times;</button>
+      </div>
+      <form id="createForm" onsubmit="submitReport(event)">
+        <div class="modal-body">
+          <div class="form-row">
+            <div class="field">
+              <label>วันที่ *</label>
+              <input type="date" id="fDate" required />
+            </div>
+            <div class="field">
+              <label>กะที่รายงาน (ส่งต่อกะถัดไป) *</label>
+              <select id="fShift" required>
+                <option value="MORNING">☀️ กะเช้า (07:00–19:00) → ส่งต่อกะดึก</option>
+                <option value="NIGHT">🌙 กะดึก (19:00–07:00) → ส่งต่อกะเช้า</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="field">
+              <label>ไลน์การผลิต *</label>
+              <select id="fLine" onchange="populateProcessSelect()" required>
+                <option value="Automation 1">Automation 1</option>
+                <option value="Automation 2">Automation 2</option>
+              </select>
+            </div>
+            <div class="field">
+              <label>Process ที่มีปัญหา *</label>
+              <select id="fProcess" required></select>
+            </div>
+          </div>
+
+          <div class="field">
+            <label>ระดับของปัญหา *</label>
+            <div class="sev-options" id="sevOptions">
+              <label class="sev-opt" data-sev="critical" onclick="setSeverity('critical')">
+                <input type="radio" name="severity" value="critical" /> 🔴 วิกฤต (ไลน์หยุด)
+              </label>
+              <label class="sev-opt" data-sev="high" onclick="setSeverity('high')">
+                <input type="radio" name="severity" value="high" /> 🟠 สูง (กระทบงาน)
+              </label>
+              <label class="sev-opt" data-sev="medium" onclick="setSeverity('medium')">
+                <input type="radio" name="severity" value="medium" /> 🟡 ปานกลาง (เฝ้าระวัง)
+              </label>
+              <label class="sev-opt" data-sev="low" onclick="setSeverity('low')">
+                <input type="radio" name="severity" value="low" /> 🔵 ต่ำ (แจ้งทราบ)
+              </label>
+            </div>
+          </div>
+
+          <div class="field">
+            <label>รายละเอียดปัญหา (เกิดอะไรขึ้น) *</label>
+            <textarea id="fDesc" placeholder="อธิบายอาการที่พบ เช่น เครื่องหยุด Alarm อะไร ชิ้นงานติดขัดตรงไหน..." required></textarea>
+          </div>
+
+          <div class="field">
+            <label>วิธีแก้ไข / สิ่งที่ดำเนินการไปแล้ว *</label>
+            <textarea id="fAction" placeholder="ระบุวิธีแก้ไข เช่น Reset เครื่อง, เปลี่ยน Nozzle, ปรับ Sensor หรือยังรออะไหล่..." required></textarea>
+          </div>
+
+          <div class="form-row">
+            <div class="field">
+              <label>สถานะการส่งต่อกะ *</label>
+              <select id="fStatus" required>
+                <option value="monitoring">🔧 แก้ไขชั่วคราว (ส่งต่อกะหน้าติดตาม)</option>
+                <option value="pending">⏳ ยังแก้ไม่ได้ (ส่งต่อกะหน้าดำเนินการต่อ)</option>
+                <option value="resolved">✅ แก้ไขจบในกะแล้ว</option>
+              </select>
+            </div>
+            <div class="field">
+              <label>ชื่อผู้รายงาน *</label>
+              <input type="text" id="fReporter" placeholder="เช่น สมชาย / ช่างเอ" required />
+            </div>
+          </div>
+
+          <div class="field">
+            <label>หมายเหตุถึงกะถัดไป (ถ้ามี)</label>
+            <input type="text" id="fNote" placeholder="สิ่งที่อยากฝากให้กะถัดไปช่วยเช็คต่อ" />
+          </div>
+
+          <div class="field">
+            <label>รูปภาพประกอบ (ถ่ายรูป หรือ เลือกจากเครื่อง)</label>
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+              <label class="btn btn-outline btn-sm" style="cursor:pointer;">
+                📷 ถ่ายรูป
+                <input type="file" accept="image/*" capture="environment" multiple hidden onchange="handlePhotoFiles(this.files)" />
+              </label>
+              <label class="btn btn-outline btn-sm" style="cursor:pointer;">
+                🖼️ เลือกรูปจากเครื่อง
+                <input type="file" accept="image/*" multiple hidden onchange="handlePhotoFiles(this.files)" />
+              </label>
+            </div>
+            <div class="photo-preview-list" id="photoPreviewList"></div>
+          </div>
+        </div>
+        <div class="modal-foot">
+          <button type="button" class="btn btn-outline" onclick="closeCreateModal()">ยกเลิก</button>
+          <button type="submit" class="btn btn-primary" id="submitBtn">💾 บันทึกรายงาน</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Update / Handover Follow-up Modal -->
+  <div class="modal-backdrop" id="updateModal">
+    <div class="modal">
+      <div class="modal-head">
+        <h3>🔄 อัปเดตสถานะ / รับทราบการส่งต่อกะ</h3>
+        <button class="modal-close" onclick="closeUpdateModal()">&times;</button>
+      </div>
+      <form onsubmit="submitUpdate(event)">
+        <input type="hidden" id="uId" />
+        <div class="modal-body">
+          <div class="field">
+            <label>สถานะล่าสุด</label>
+            <select id="uStatus">
+              <option value="resolved">✅ แก้ไขจบแล้ว</option>
+              <option value="monitoring">🔧 แก้ไขชั่วคราว / เฝ้าระวังต่อ</option>
+              <option value="pending">⏳ ยังแก้ไม่ได้ / ส่งต่อ</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>วิธีแก้ไขเพิ่มเติม</label>
+            <textarea id="uAction"></textarea>
+          </div>
+          <div class="field">
+            <label>บันทึกการรับกะ / ติดตามต่อ</label>
+            <textarea id="uNote" placeholder="กะถัดไปรับทราบ หรือบันทึกผลการติดตาม..."></textarea>
+          </div>
+          <div class="field">
+            <label>ชื่อผู้อัปเดต</label>
+            <input type="text" id="uBy" placeholder="ชื่อผู้รับกะ / ผู้แก้ไข" required />
+          </div>
+        </div>
+        <div class="modal-foot">
+          <button type="button" class="btn btn-outline" onclick="closeUpdateModal()">ยกเลิก</button>
+          <button type="submit" class="btn btn-teal">💾 บันทึกการอัปเดต</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Mobile Connect & Install App Modal -->
+  <div class="modal-backdrop" id="mobileModal">
+    <div class="modal" style="max-width:500px;">
+      <div class="modal-head">
+        <h3>📱 เชื่อมต่อมือถือ &amp; ติดตั้งเป็นแอป</h3>
+        <button class="modal-close" onclick="closeMobileModal()">&times;</button>
+      </div>
+      <div class="modal-body" style="align-items:center; text-align:center;">
+        <p style="margin:0; font-size:0.9rem; color:var(--muted);">
+          สแกน QR Code ด้านล่างด้วยกล้องมือถือ (Wi-Fi / วง LAN เดียวกัน)<br>เพื่อเปิดระบบและถ่ายรูปส่งต่อกะได้ทันที
+        </p>
+        <div style="background:#fff; padding:12px; border:1px solid var(--border); border-radius:12px; display:inline-block;">
+          <canvas id="qrCanvas" width="220" height="220"></canvas>
+        </div>
+        <div style="width:100%; display:flex; gap:8px; align-items:center;">
+          <input type="text" id="lanUrlInput" readonly style="flex:1; padding:8px 10px; border:1px solid var(--border); border-radius:8px; font-size:0.88rem; text-align:center; background:#f8fafc; font-weight:700;" />
+          <button type="button" class="btn btn-outline btn-sm" onclick="copyLanUrl()">📋 คัดลอก</button>
+        </div>
+        <button type="button" class="btn btn-primary" id="installPwaBtn" style="display:none; width:100%; justify-content:center;" onclick="installPwaApp()">
+          📲 ติดตั้งเป็นแอปบนเครื่องนี้
+        </button>
+        <div class="detail-box" style="width:100%; text-align:left; font-size:0.82rem;">
+          <h4>💡 วิธีติดตั้งเป็นแอปบนมือถือ</h4>
+          <p><strong>Android (Chrome):</strong> เปิดลิงก์ → กดเมนู ⋮ มุมขวาบน → เลือก <em>"เพิ่มลงในหน้าจอหลัก (Add to Home screen)"</em><br>
+          <strong>iPhone / iPad (Safari):</strong> เปิดลิงก์ → กดปุ่ม Share ⎋ → เลือก <em>"เพิ่มไปยังหน้าจอโฮม (Add to Home Screen)"</em><br>
+          <strong>คอมพิวเตอร์:</strong> รันไฟล์ <code>start_app.bat</code> หรือ <code>install_desktop_shortcut.bat</code> เพื่อเปิดเป็นหน้าต่างแอป<br>
+          <span style="color:var(--muted);">* หากมือถือเข้าไม่ได้ ให้รันไฟล์ <code>allow_firewall.bat</code> บนเครื่องเซิร์ฟเวอร์ 1 ครั้ง</span></p>
+        </div>
+      </div>
+      <div class="modal-foot">
+        <button type="button" class="btn btn-outline" onclick="closeMobileModal()">ปิด</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Lightbox -->
+  <div class="lightbox" id="lightbox" onclick="this.classList.remove('open')">
+    <img id="lightboxImg" src="" alt="Preview" />
+  </div>
+
+  <script>
+    const PROCESSES = {
+      "Automation 1": [
+        { id: "A1-01", num: "Step 1", name: "ICT + Flashing", sub: "Circuit Test & Firmware" },
+        { id: "A1-02", num: "Step 2", name: "FCT", sub: "Functional Test" },
+        { id: "A1-03", num: "Step 3", name: "Flip", sub: "PCB Flipping" },
+        { id: "A1-04", num: "Step 4", name: "Milling + Cutting", sub: "PCB Singulation" },
+        { id: "A1-05", num: "Step 5", name: "Unload", sub: "OK / NG Separation" }
+      ],
+      "Automation 2": [
+        { id: "A2-01", num: "Step 1 • Cell 2", name: "Load Carrier", sub: "Robot & QR Scan" },
+        { id: "A2-02", num: "Step 2 • Cell 3", name: "Dust Removal", sub: "Ionized Air" },
+        { id: "A2-03", num: "Step 3 • Cell 5", name: "Press-Fit", sub: "PCBA to Housing" },
+        { id: "A2-04", num: "Step 4 • Cell 5", name: "Heat Staking", sub: "Pin Fixation" },
+        { id: "A2-05", num: "Step 5 • Cell 6", name: "Assy Cover", sub: "Close Housing" },
+        { id: "A2-06", num: "Step 6 • Cell 4", name: "Print Label", sub: "DMC Traceability" },
+        { id: "A2-07", num: "Step 7 • Cell 4", name: "Dispensing", sub: "Sealant" },
+        { id: "A2-08", num: "Step 8 • Cell 3", name: "UV Curing", sub: "UV Hardening" },
+        { id: "A2-09", num: "Step 9 • Cell 3", name: "AOI UV", sub: "Optical Inspection" },
+        { id: "A2-10", num: "Step 10 • Cell 1", name: "Leakage Test", sub: "Vacuum Test" },
+        { id: "A2-11", num: "Step 11 • Cell 1", name: "OK / NG Sep.", sub: "Final Sort" }
+      ]
+    };
+
+    const SEV_LABELS = {
+      critical: "🔴 วิกฤต (Critical)",
+      high: "🟠 สูง (High)",
+      medium: "🟡 ปานกลาง (Medium)",
+      low: "🔵 ต่ำ (Low)"
+    };
+    const SEV_RANK = { critical: 4, high: 3, medium: 2, low: 1 };
+    const STATUS_LABELS = {
+      resolved: "✅ แก้ไขจบแล้ว",
+      monitoring: "🔧 แก้ไขชั่วคราว / เฝ้าระวัง",
+      pending: "⏳ ยังแก้ไม่ได้ / ส่งต่อกะหน้า"
+    };
+    const SHIFT_LABELS = {
+      MORNING: "☀️ กะเช้า (07:00–19:00) → ส่งต่อกะดึก",
+      NIGHT: "🌙 กะดึก (19:00–07:00) → ส่งต่อกะเช้า"
+    };
+
+    let currentShift = "ALL";
+    let selectedProcessId = null;
+    let allItems = [];
+    let pendingPhotos = [];
+    let currentSeverity = "medium";
+
+    function getFactoryDate(offsetDays = 0) {
+      const now = new Date();
+      // Factory day rolls over at 07:00
+      if (now.getHours() < 7) {
+        now.setDate(now.getDate() - 1);
+      }
+      now.setDate(now.getDate() + offsetDays);
+      const y = now.getFullYear();
+      const m = String(now.getMonth() + 1).padStart(2, "0");
+      const d = String(now.getDate()).padStart(2, "0");
+      return `${y}-${m}-${d}`;
+    }
+
+    function detectCurrentShift() {
+      const h = new Date().getHours();
+      return (h >= 7 && h < 19) ? "MORNING" : "NIGHT";
+    }
+
+    function setToday() {
+      document.getElementById("filterDate").value = getFactoryDate(0);
+      loadReports();
+    }
+
+    function setYesterday() {
+      document.getElementById("filterDate").value = getFactoryDate(-1);
+      loadReports();
+    }
+
+    function selectShift(shift) {
+      currentShift = shift;
+      document.querySelectorAll("#shiftPills .pill").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.shift === shift);
+      });
+      loadReports();
+    }
+
+    let currentLanUrl = "";
+    let deferredInstallPrompt = null;
+
+    window.addEventListener("beforeinstallprompt", (e) => {
+      e.preventDefault();
+      deferredInstallPrompt = e;
+      const btn = document.getElementById("installPwaBtn");
+      if (btn) btn.style.display = "inline-flex";
+    });
+
+    if ("serviceWorker" in navigator) {
+      navigator.serviceWorker.register("/sw.js").catch(() => {});
+    }
+
+    async function checkHealth() {
+      try {
+        const res = await fetch("/api/health");
+        const data = await res.json();
+        const portPart = data.port || location.port || 8090;
+        currentLanUrl = data.lanUrl || `http://${data.lanIp}:${portPart}`;
+        document.getElementById("lanInfo").textContent = `Server มือถือ: ${currentLanUrl}`;
+      } catch {
+        document.getElementById("lanInfo").textContent = "เชื่อมต่อเซิร์ฟเวอร์ไม่ได้";
+      }
+    }
+
+    function openMobileModal() {
+      const url = currentLanUrl || location.origin;
+      document.getElementById("lanUrlInput").value = url;
+      const canvas = document.getElementById("qrCanvas");
+      if (window.renderQRToCanvas && canvas) {
+        try {
+          window.renderQRToCanvas(canvas, url, 220);
+        } catch (err) {
+          console.error(err);
+        }
+      }
+      document.getElementById("mobileModal").classList.add("open");
+    }
+
+    function closeMobileModal() {
+      document.getElementById("mobileModal").classList.remove("open");
+    }
+
+    async function copyLanUrl() {
+      const input = document.getElementById("lanUrlInput");
+      try {
+        await navigator.clipboard.writeText(input.value);
+        alert("คัดลอกลิงก์แล้ว: " + input.value);
+      } catch {
+        input.select();
+        document.execCommand("copy");
+        alert("คัดลอกลิงก์แล้ว: " + input.value);
+      }
+    }
+
+    async function installPwaApp() {
+      if (!deferredInstallPrompt) return;
+      deferredInstallPrompt.prompt();
+      await deferredInstallPrompt.userChoice;
+      deferredInstallPrompt = null;
+      document.getElementById("installPwaBtn").style.display = "none";
+    }
+
+    async function loadReports() {
+      const dateVal = document.getElementById("filterDate").value || getFactoryDate(0);
+      const qs = new URLSearchParams({ date: dateVal, shift: currentShift });
+      const res = await fetch(`/api/reports?${qs.toString()}`);
+      const data = await res.json();
+      allItems = data.items || [];
+      renderAll();
+    }
+
+    function getFilteredItems() {
+      const sev = document.getElementById("filterSeverity").value;
+      const st = document.getElementById("filterStatus").value;
+      return allItems.filter(it => {
+        if (selectedProcessId && it.process_id !== selectedProcessId) return false;
+        if (sev !== "ALL" && it.severity !== sev) return false;
+        if (st !== "ALL" && it.status !== st) return false;
+        return true;
+      });
+    }
+
+    function renderAll() {
+      renderKpis();
+      renderProcessGrids();
+      renderReportList();
+    }
+
+    function renderKpis() {
+      const dateVal = document.getElementById("filterDate").value;
+      const shiftTxt = currentShift === "ALL" ? "ทั้งวัน (กะเช้า + กะดึก)" : (currentShift === "MORNING" ? "กะเช้า" : "กะดึก");
+      document.getElementById("kpiDateLabel").textContent = `${dateVal} • ${shiftTxt}`;
+      document.getElementById("kpiTotal").textContent = allItems.length;
+      document.getElementById("kpiHigh").textContent = allItems.filter(x => x.severity === "critical" || x.severity === "high").length;
+      document.getElementById("kpiPending").textContent = allItems.filter(x => x.status !== "resolved").length;
+      document.getElementById("kpiResolved").textContent = allItems.filter(x => x.status === "resolved").length;
+    }
+
+    function renderProcessGrids() {
+      renderLaneGrid("Automation 1", "gridAuto1");
+      renderLaneGrid("Automation 2", "gridAuto2");
+    }
+
+    function renderLaneGrid(lineName, elId) {
+      const container = document.getElementById(elId);
+      container.innerHTML = "";
+      for (const proc of PROCESSES[lineName]) {
+        const matches = allItems.filter(it => it.process_id === proc.id);
+        let maxSev = null;
+        for (const m of matches) {
+          if (!maxSev || SEV_RANK[m.severity] > SEV_RANK[maxSev]) {
+            maxSev = m.severity;
+          }
+        }
+        const card = document.createElement("div");
+        card.className = "proc-card";
+        if (selectedProcessId === proc.id) card.classList.add("selected");
+        if (maxSev === "critical") card.classList.add("has-critical");
+        else if (maxSev === "high") card.classList.add("has-high");
+
+        card.onclick = () => toggleProcessFilter(proc);
+        card.innerHTML = `
+          <span class="proc-num">${proc.num}</span>
+          <span class="proc-name">${proc.name}</span>
+          <span class="proc-sub">${proc.sub}</span>
+          ${matches.length > 0 ? `<span class="proc-count c-${maxSev}">${matches.length}</span>` : ""}
+        `;
+        container.appendChild(card);
+      }
+    }
+
+    function toggleProcessFilter(proc) {
+      if (selectedProcessId === proc.id) {
+        clearProcessFilter();
+      } else {
+        selectedProcessId = proc.id;
+        document.getElementById("selectedProcessLabel").textContent = `กำลังกรอง: ${proc.name}`;
+        document.getElementById("clearProcBtn").style.display = "inline-flex";
+        document.getElementById("reportThisProcBtn").style.display = "inline-flex";
+        renderAll();
+      }
+    }
+
+    function clearProcessFilter() {
+      selectedProcessId = null;
+      document.getElementById("selectedProcessLabel").textContent = "แสดงทุก Process";
+      document.getElementById("clearProcBtn").style.display = "none";
+      document.getElementById("reportThisProcBtn").style.display = "none";
+      renderAll();
+    }
+
+    function renderReportList() {
+      const list = document.getElementById("reportList");
+      const items = getFilteredItems();
+      document.getElementById("listCount").textContent = items.length;
+
+      if (items.length === 0) {
+        list.innerHTML = `<div class="empty-state">ยังไม่มีรายงานปัญหาในเงื่อนไขที่เลือก<br><small>กดปุ่ม "+ แจ้งปัญหาใหม่" เพื่อบันทึกรายงาน</small></div>`;
+        return;
+      }
+
+      list.innerHTML = "";
+      for (const it of items) {
+        const div = document.createElement("div");
+        div.className = `report-card sev-${it.severity}`;
+        const lineBadgeCls = it.line_name === "Automation 1" ? "badge-auto1" : "badge-auto2";
+        const photosHtml = (it.photos || []).map(url => `<img class="photo-thumb" src="${url}" onclick="openLightbox('${url}')" alt="รูปปัญหา" />`).join("");
+
+        div.innerHTML = `
+          <div class="report-top">
+            <div class="report-badges">
+              <span class="badge ${lineBadgeCls}">${escapeHtml(it.line_name)}</span>
+              <span class="badge" style="background:#f1f5f9; color:#0f172a;">⚙️ ${escapeHtml(it.process_name)}</span>
+              <span class="badge badge-sev-${it.severity}">${SEV_LABELS[it.severity] || it.severity}</span>
+              <span class="badge badge-status-${it.status}">${STATUS_LABELS[it.status] || it.status}</span>
+            </div>
+            <div style="font-size:0.8rem; color:var(--muted);">
+              ${escapeHtml(it.report_date)} • ${SHIFT_LABELS[it.shift] || it.shift}
+            </div>
+          </div>
+
+          <div class="report-body">
+            <div class="detail-box">
+              <h4>❗ ปัญหาที่เกิดขึ้น</h4>
+              <p>${escapeHtml(it.description)}</p>
+            </div>
+            <div class="detail-box">
+              <h4>🔧 วิธีแก้ไข / สิ่งที่ดำเนินการ</h4>
+              <p>${escapeHtml(it.action_taken)}</p>
+            </div>
+            ${it.handover_note ? `
+              <div class="detail-box" style="background:#fffbeb; border-color:#fde68a;">
+                <h4>📌 หมายเหตุส่งต่อกะ</h4>
+                <p>${escapeHtml(it.handover_note)}</p>
+              </div>
+            ` : ""}
+          </div>
+
+          ${photosHtml ? `<div class="photo-strip">${photosHtml}</div>` : ""}
+
+          <div class="report-footer">
+            <div>
+              ผู้รายงาน: <strong>${escapeHtml(it.reporter)}</strong> • บันทึกเมื่อ ${escapeHtml(it.created_at)}
+              ${it.updated_by ? ` | อัปเดตล่าสุดโดย <strong>${escapeHtml(it.updated_by)}</strong> (${escapeHtml(it.updated_at)})` : ""}
+            </div>
+            <div class="no-print" style="display:flex; gap:6px;">
+              <button class="btn btn-outline btn-sm" onclick="openUpdateModal(${it.id})">🔄 อัปเดต / รับทราบต่อกะ</button>
+              <button class="btn btn-danger btn-sm" onclick="deleteReport(${it.id})">🗑 ลบ</button>
+            </div>
+          </div>
+        `;
+        list.appendChild(div);
+      }
+    }
+
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    // Create Modal
+    function populateProcessSelect(targetProcId = null) {
+      const line = document.getElementById("fLine").value;
+      const sel = document.getElementById("fProcess");
+      sel.innerHTML = "";
+      for (const p of PROCESSES[line]) {
+        const opt = document.createElement("option");
+        opt.value = p.id;
+        opt.textContent = `${p.num}: ${p.name} (${p.sub})`;
+        sel.appendChild(opt);
+      }
+      if (targetProcId) sel.value = targetProcId;
+    }
+
+    function setSeverity(sev) {
+      currentSeverity = sev;
+      document.querySelectorAll("#sevOptions .sev-opt").forEach(el => {
+        el.className = "sev-opt";
+        if (el.dataset.sev === sev) el.classList.add(`selected-${sev}`);
+      });
+    }
+
+    function openCreateModal(presetLine = null, presetProcId = null) {
+      document.getElementById("createForm").reset();
+      pendingPhotos = [];
+      renderPhotoPreviews();
+      document.getElementById("fDate").value = document.getElementById("filterDate").value || getFactoryDate(0);
+      document.getElementById("fShift").value = currentShift !== "ALL" ? currentShift : detectCurrentShift();
+
+      const savedReporter = localStorage.getItem("handover_reporter") || "";
+      document.getElementById("fReporter").value = savedReporter;
+
+      if (presetLine) {
+        document.getElementById("fLine").value = presetLine;
+      }
+      populateProcessSelect(presetProcId);
+      setSeverity("medium");
+      document.getElementById("createModal").classList.add("open");
+    }
+
+    function openCreateForSelected() {
+      if (!selectedProcessId) {
+        openCreateModal();
+        return;
+      }
+      const line = selectedProcessId.startsWith("A1") ? "Automation 1" : "Automation 2";
+      openCreateModal(line, selectedProcessId);
+    }
+
+    function closeCreateModal() {
+      document.getElementById("createModal").classList.remove("open");
+    }
+
+    async function resizeImageToDataUrl(file, maxDim = 1400) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => {
+          const img = new Image();
+          img.onload = () => {
+            let { width, height } = img;
+            if (width > maxDim || height > maxDim) {
+              if (width > height) {
+                height = Math.round((height * maxDim) / width);
+                width = maxDim;
+              } else {
+                width = Math.round((width * maxDim) / height);
+                height = maxDim;
+              }
+            }
+            const canvas = document.createElement("canvas");
+            canvas.width = width;
+            canvas.height = height;
+            const ctx = canvas.getContext("2d");
+            ctx.drawImage(img, 0, 0, width, height);
+            resolve(canvas.toDataURL("image/jpeg", 0.82));
+          };
+          img.onerror = reject;
+          img.src = reader.result;
+        };
+        reader.onerror = reject;
+        reader.readAsDataURL(file);
+      });
+    }
+
+    async function handlePhotoFiles(files) {
+      for (const file of files) {
+        if (!file.type.startsWith("image/")) continue;
+        const dataUrl = await resizeImageToDataUrl(file);
+        pendingPhotos.push(dataUrl);
+      }
+      renderPhotoPreviews();
+    }
+
+    function renderPhotoPreviews() {
+      const box = document.getElementById("photoPreviewList");
+      box.innerHTML = "";
+      pendingPhotos.forEach((url, idx) => {
+        const item = document.createElement("div");
+        item.className = "preview-item";
+        item.innerHTML = `
+          <img src="${url}" alt="preview" />
+          <button type="button" class="preview-remove" onclick="removePhoto(${idx})">&times;</button>
+        `;
+        box.appendChild(item);
+      });
+    }
+
+    function removePhoto(idx) {
+      pendingPhotos.splice(idx, 1);
+      renderPhotoPreviews();
+    }
+
+    async function submitReport(e) {
+      e.preventDefault();
+      const btn = document.getElementById("submitBtn");
+      btn.disabled = true;
+      btn.textContent = "กำลังบันทึก...";
+
+      try {
+        const lineName = document.getElementById("fLine").value;
+        const procId = document.getElementById("fProcess").value;
+        const procObj = PROCESSES[lineName].find(p => p.id === procId);
+        const reporter = document.getElementById("fReporter").value.trim();
+        localStorage.setItem("handover_reporter", reporter);
+
+        const payload = {
+          report_date: document.getElementById("fDate").value,
+          shift: document.getElementById("fShift").value,
+          line_name: lineName,
+          process_id: procId,
+          process_name: procObj ? procObj.name : procId,
+          severity: currentSeverity,
+          description: document.getElementById("fDesc").value.trim(),
+          action_taken: document.getElementById("fAction").value.trim(),
+          status: document.getElementById("fStatus").value,
+          reporter: reporter,
+          handover_note: document.getElementById("fNote").value.trim(),
+          photos: pendingPhotos
+        };
+
+        const res = await fetch("/api/reports", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload)
+        });
+        const data = await res.json();
+        if (!res.ok) {
+          alert(data.error || "บันทึกไม่สำเร็จ");
+          return;
+        }
+        closeCreateModal();
+        document.getElementById("filterDate").value = payload.report_date;
+        await loadReports();
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "💾 บันทึกรายงาน";
+      }
+    }
+
+    // Update Modal
+    function openUpdateModal(id) {
+      const item = allItems.find(x => x.id === id);
+      if (!item) return;
+      document.getElementById("uId").value = id;
+      document.getElementById("uStatus").value = item.status;
+      document.getElementById("uAction").value = item.action_taken;
+      document.getElementById("uNote").value = item.handover_note || "";
+      document.getElementById("uBy").value = localStorage.getItem("handover_reporter") || "";
+      document.getElementById("updateModal").classList.add("open");
+    }
+
+    function closeUpdateModal() {
+      document.getElementById("updateModal").classList.remove("open");
+    }
+
+    async function submitUpdate(e) {
+      e.preventDefault();
+      const id = document.getElementById("uId").value;
+      const by = document.getElementById("uBy").value.trim();
+      localStorage.setItem("handover_reporter", by);
+
+      const res = await fetch(`/api/reports/${id}`, {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          status: document.getElementById("uStatus").value,
+          action_taken: document.getElementById("uAction").value.trim(),
+          handover_note: document.getElementById("uNote").value.trim(),
+          updated_by: by
+        })
+      });
+      if (!res.ok) {
+        alert("อัปเดตไม่สำเร็จ");
+        return;
+      }
+      closeUpdateModal();
+      await loadReports();
+    }
+
+    async function deleteReport(id) {
+      if (!confirm("ต้องการลบรายงานนี้ใช่หรือไม่?")) return;
+      const res = await fetch(`/api/reports/${id}`, { method: "DELETE" });
+      if (res.ok) await loadReports();
+    }
+
+    function openLightbox(url) {
+      document.getElementById("lightboxImg").src = url;
+      document.getElementById("lightbox").classList.add("open");
+    }
+
+    function exportCsv() {
+      const dateVal = document.getElementById("filterDate").value || getFactoryDate(0);
+      const qs = new URLSearchParams({ date: dateVal, shift: currentShift });
+      window.location.href = `/api/export?${qs.toString()}`;
+    }
+
+    // Init
+    document.getElementById("filterDate").value = getFactoryDate(0);
+    selectShift("ALL");
+    checkHealth();
+  </script>
+</body>
+</html>

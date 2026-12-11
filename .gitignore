@@ -1,0 +1,10 @@
+data/
+uploads/
+__pycache__/
+*.pyc
+*.db
+*.db-wal
+*.db-shm
+*.log
+.DS_Store
+Thumbs.db
