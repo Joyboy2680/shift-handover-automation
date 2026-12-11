@@ -315,6 +315,7 @@ class HandoverHandler(BaseHTTPRequestHandler):
             "high": 0,
             "medium": 0,
             "low": 0,
+            "handover": 0,
             "pending": 0,
             "monitoring": 0,
             "resolved": 0,
@@ -332,7 +333,7 @@ class HandoverHandler(BaseHTTPRequestHandler):
 
         proc_map = {}
         unresolved = []
-        sev_weight = {"critical": 4, "high": 3, "medium": 2, "low": 1}
+        sev_weight = {"critical": 5, "high": 4, "medium": 3, "low": 2, "handover": 1}
 
         for it in items:
             sev = it.get("severity", "medium")
@@ -340,10 +341,13 @@ class HandoverHandler(BaseHTTPRequestHandler):
             ln = it.get("line_name", "")
             sh = it.get("shift", "")
             dt = it.get("report_date", "")
+            is_closed = st in ("resolved", "done")
 
             if sev in summary:
                 summary[sev] += 1
-            if st in summary:
+            if is_closed:
+                summary["resolved"] += 1
+            elif st in summary:
                 summary[st] += 1
             if ln == "Automation 1":
                 summary["auto1"] += 1
@@ -359,7 +363,7 @@ class HandoverHandler(BaseHTTPRequestHandler):
                 dm["total"] += 1
                 if sev in ("critical", "high"):
                     dm["criticalHigh"] += 1
-                if st == "resolved":
+                if is_closed:
                     dm["resolved"] += 1
                 else:
                     dm["open"] += 1
@@ -378,10 +382,10 @@ class HandoverHandler(BaseHTTPRequestHandler):
             pm["total"] += 1
             if sev in ("critical", "high"):
                 pm["criticalHigh"] += 1
-            if st != "resolved":
+            if not is_closed:
                 pm["openCount"] += 1
 
-            if st != "resolved":
+            if not is_closed:
                 unresolved.append(it)
 
         if summary["total"] > 0:
@@ -523,8 +527,19 @@ class HandoverHandler(BaseHTTPRequestHandler):
             "จำนวนรูปภาพ", "เวลาที่บันทึก", "เวลาอัปเดตล่าสุด"
         ])
         shift_map = {"MORNING": "กะเช้า (07:00-19:00)", "NIGHT": "กะดึก (19:00-07:00)"}
-        sev_map = {"critical": "วิกฤต (Critical)", "high": "สูง (High)", "medium": "ปานกลาง (Medium)", "low": "ต่ำ (Low)"}
-        stat_map = {"resolved": "แก้ไขแล้ว", "monitoring": "แก้ไขชั่วคราว/ติดตามต่อ", "pending": "ยังไม่จบ/ส่งต่อกะหน้า"}
+        sev_map = {
+            "critical": "วิกฤต (Critical)",
+            "high": "สูง (High)",
+            "medium": "ปานกลาง (Medium)",
+            "low": "ต่ำ (Low)",
+            "handover": "บอกต่อกะ (Handover)",
+        }
+        stat_map = {
+            "done": "เรียบร้อยแล้ว",
+            "resolved": "แก้ไขจบในกะแล้ว",
+            "monitoring": "แก้ไขชั่วคราว/ติดตามต่อ",
+            "pending": "ยังไม่จบ/ส่งต่อกะหน้า",
+        }
 
         for it in items:
             writer.writerow([

@@ -32,6 +32,8 @@
       --medium-bg: #fefce8;
       --low: #0284c7;
       --low-bg: #f0f9ff;
+      --handover: #7c3aed;
+      --handover-bg: #f5f3ff;
       --resolved: #16a34a;
       --resolved-bg: #f0fdf4;
       --shadow: 0 4px 16px -2px rgba(15, 23, 42, 0.06), 0 1px 3px rgba(15, 23, 42, 0.04);
@@ -58,6 +60,8 @@
       --medium-bg: rgba(202, 138, 4, 0.16);
       --low: #38bdf8;
       --low-bg: rgba(2, 132, 199, 0.16);
+      --handover: #a78bfa;
+      --handover-bg: rgba(124, 58, 237, 0.16);
       --resolved: #4ade80;
       --resolved-bg: rgba(22, 163, 74, 0.16);
       --shadow: 0 4px 16px -2px rgba(0, 0, 0, 0.45), 0 1px 3px rgba(0, 0, 0, 0.3);
@@ -507,6 +511,7 @@
     .proc-count.c-high { background: var(--high); }
     .proc-count.c-medium { background: var(--medium); }
     .proc-count.c-low { background: var(--low); }
+    .proc-count.c-handover { background: var(--handover); }
 
     /* Report List */
     .reports-section {
@@ -537,6 +542,7 @@
     .report-card.sev-high { border-left-color: var(--high); }
     .report-card.sev-medium { border-left-color: var(--medium); }
     .report-card.sev-low { border-left-color: var(--low); }
+    .report-card.sev-handover { border-left-color: var(--handover); }
 
     .report-top {
       display: flex;
@@ -566,6 +572,8 @@
     .badge-sev-high { background: var(--high-bg); color: var(--high); }
     .badge-sev-medium { background: var(--medium-bg); color: var(--medium); }
     .badge-sev-low { background: var(--low-bg); color: var(--low); }
+    .badge-sev-handover { background: var(--handover-bg); color: var(--handover); }
+    .badge-status-done,
     .badge-status-resolved { background: var(--resolved-bg); color: var(--resolved); }
     .badge-status-monitoring { background: #fef3c7; color: #b45309; }
     .badge-status-pending { background: #fee2e2; color: #b91c1c; }
@@ -744,6 +752,7 @@
     .sev-opt.selected-high { border-color: var(--high); background: var(--high-bg); color: var(--high); box-shadow: 0 2px 8px rgba(234,88,12,0.15); }
     .sev-opt.selected-medium { border-color: var(--medium); background: var(--medium-bg); color: var(--medium); box-shadow: 0 2px 8px rgba(202,138,4,0.15); }
     .sev-opt.selected-low { border-color: var(--low); background: var(--low-bg); color: var(--low); box-shadow: 0 2px 8px rgba(2,132,199,0.15); }
+    .sev-opt.selected-handover { border-color: var(--handover); background: var(--handover-bg); color: var(--handover); box-shadow: 0 2px 8px rgba(124,58,237,0.15); }
 
     .photo-preview-list {
       display: flex;
@@ -1615,7 +1624,7 @@
       <img src="/icon-192.png" alt="Logo" class="topbar-logo" />
       <div class="topbar-title">
         <h1>รายงานปัญหาต่อกะ <span class="desktop-subtitle-extra">(Shift Handover)</span></h1>
-        <p><span class="status-dot"></span> Automation 1 &amp; 2 <span class="desktop-subtitle-extra">| <span id="lanInfo">กำลังเชื่อมต่อ...</span></span></p>
+        <p><span class="status-dot"></span> Automation 1 &amp; 2 <span class="desktop-subtitle-extra">| <span id="lanInfo">กำลังเชื่อมต่อ...</span> | <span id="autoRefreshInfo">🔄 อัปเดตทุก 1 นาที</span></span></p>
       </div>
     </div>
     <div class="desktop-view-switch no-print" id="desktopViewSwitch">
@@ -1797,6 +1806,7 @@
           <option value="high">🟠 สูง (High)</option>
           <option value="medium">🟡 ปานกลาง (Medium)</option>
           <option value="low">🔵 ต่ำ (Low)</option>
+          <option value="handover">💬 บอกต่อกะ (Handover)</option>
         </select>
       </div>
 
@@ -1806,6 +1816,7 @@
           <option value="ALL">ทุกสถานะ</option>
           <option value="pending">⏳ ยังไม่จบ / ส่งต่อกะหน้า</option>
           <option value="monitoring">🔧 แก้ไขชั่วคราว / เฝ้าระวัง</option>
+          <option value="done">✅ เรียบร้อยแล้ว</option>
           <option value="resolved">✅ แก้ไขจบแล้ว</option>
         </select>
       </div>
@@ -1841,7 +1852,8 @@
       <button type="button" class="m-chip" data-mchip="OPEN" onclick="applyMobileChip('OPEN')">⏳ รอติดตาม</button>
       <button type="button" class="m-chip" data-mchip="CRITICAL" onclick="applyMobileChip('CRITICAL')">🔴 วิกฤต</button>
       <button type="button" class="m-chip" data-mchip="HIGH" onclick="applyMobileChip('HIGH')">🟠 สูง</button>
-      <button type="button" class="m-chip" data-mchip="RESOLVED" onclick="applyMobileChip('RESOLVED')">✅ จบแล้ว</button>
+      <button type="button" class="m-chip" data-mchip="HANDOVER" onclick="applyMobileChip('HANDOVER')">💬 บอกต่อกะ</button>
+      <button type="button" class="m-chip" data-mchip="RESOLVED" onclick="applyMobileChip('RESOLVED')">✅ เรียบร้อยแล้ว</button>
     </div>
 
     <!-- Interactive Process Map -->
@@ -1946,6 +1958,9 @@
               <label class="sev-opt" data-sev="low" onclick="setSeverity('low')">
                 <input type="radio" name="severity" value="low" /> 🔵 ต่ำ (แจ้งทราบ)
               </label>
+              <label class="sev-opt" data-sev="handover" onclick="setSeverity('handover')">
+                <input type="radio" name="severity" value="handover" /> 💬 บอกต่อกะ (แจ้งกะถัดไป)
+              </label>
             </div>
           </div>
 
@@ -1978,6 +1993,7 @@
               <select id="fStatus" required>
                 <option value="monitoring">🔧 แก้ไขชั่วคราว (ส่งต่อกะหน้าติดตาม)</option>
                 <option value="pending">⏳ ยังแก้ไม่ได้ (ส่งต่อกะหน้าดำเนินการต่อ)</option>
+                <option value="done">✅ เรียบร้อยแล้ว</option>
                 <option value="resolved">✅ แก้ไขจบในกะแล้ว</option>
               </select>
             </div>
@@ -2028,6 +2044,7 @@
           <div class="field">
             <label>สถานะล่าสุด</label>
             <select id="uStatus">
+              <option value="done">✅ เรียบร้อยแล้ว</option>
               <option value="resolved">✅ แก้ไขจบแล้ว</option>
               <option value="monitoring">🔧 แก้ไขชั่วคราว / เฝ้าระวังต่อ</option>
               <option value="pending">⏳ ยังแก้ไม่ได้ / ส่งต่อ</option>
@@ -2176,14 +2193,19 @@
       critical: "🔴 วิกฤต (Critical)",
       high: "🟠 สูง (High)",
       medium: "🟡 ปานกลาง (Medium)",
-      low: "🔵 ต่ำ (Low)"
+      low: "🔵 ต่ำ (Low)",
+      handover: "💬 บอกต่อกะ"
     };
-    const SEV_RANK = { critical: 4, high: 3, medium: 2, low: 1 };
+    const SEV_RANK = { critical: 5, high: 4, medium: 3, low: 2, handover: 1 };
     const STATUS_LABELS = {
+      done: "✅ เรียบร้อยแล้ว",
       resolved: "✅ แก้ไขจบแล้ว",
       monitoring: "🔧 แก้ไขชั่วคราว / เฝ้าระวัง",
       pending: "⏳ ยังแก้ไม่ได้ / ส่งต่อกะหน้า"
     };
+    function isClosedStatus(st) {
+      return st === "resolved" || st === "done";
+    }
     const SHIFT_LABELS = {
       MORNING: "☀️ กะเช้า (07:00–19:00) → ส่งต่อกะดึก",
       NIGHT: "🌙 กะดึก (19:00–07:00) → ส่งต่อกะเช้า"
@@ -2358,7 +2380,7 @@
       stSel.value = "ALL";
       if (chip === "CRITICAL") sevSel.value = "critical";
       else if (chip === "HIGH") sevSel.value = "high";
-      else if (chip === "RESOLVED") stSel.value = "resolved";
+      else if (chip === "HANDOVER") sevSel.value = "handover";
       renderAll();
     }
 
@@ -2375,7 +2397,8 @@
       const st = document.getElementById("filterStatus").value;
       return allItems.filter(it => {
         if (selectedProcessId && it.process_id !== selectedProcessId) return false;
-        if (activeMobileChip === "OPEN" && it.status === "resolved") return false;
+        if (activeMobileChip === "OPEN" && isClosedStatus(it.status)) return false;
+        if (activeMobileChip === "RESOLVED" && !isClosedStatus(it.status)) return false;
         if (sev !== "ALL" && it.severity !== sev) return false;
         if (st !== "ALL" && it.status !== st) return false;
         return true;
@@ -2394,9 +2417,9 @@
       document.getElementById("kpiDateLabel").textContent = `${dateVal} • ${shiftTxt}`;
       document.getElementById("kpiTotal").textContent = allItems.length;
       document.getElementById("kpiHigh").textContent = allItems.filter(x => x.severity === "critical" || x.severity === "high").length;
-      const pendingCount = allItems.filter(x => x.status !== "resolved").length;
+      const pendingCount = allItems.filter(x => !isClosedStatus(x.status)).length;
       document.getElementById("kpiPending").textContent = pendingCount;
-      document.getElementById("kpiResolved").textContent = allItems.filter(x => x.status === "resolved").length;
+      document.getElementById("kpiResolved").textContent = allItems.filter(x => isClosedStatus(x.status)).length;
       const bnavBadge = document.getElementById("bnavPendingBadge");
       if (bnavBadge) {
         bnavBadge.textContent = pendingCount;
@@ -2922,7 +2945,8 @@
         { key: "critical", label: "วิกฤต (Critical)", val: s.critical, color: "#dc2626" },
         { key: "high", label: "สูง (High)", val: s.high, color: "#ea580c" },
         { key: "medium", label: "ปานกลาง (Medium)", val: s.medium, color: "#eab308" },
-        { key: "low", label: "ต่ำ (Low)", val: s.low, color: "#0284c7" }
+        { key: "low", label: "ต่ำ (Low)", val: s.low, color: "#0284c7" },
+        { key: "handover", label: "บอกต่อกะ", val: s.handover || 0, color: "#7c3aed" }
       ];
       const total = s.total;
       const r = 64, circ = 2 * Math.PI * r;
@@ -3060,6 +3084,44 @@
       }).join("");
     }
 
+    // Auto-Refresh every 1 minute (60 seconds)
+    let autoRefreshSeconds = 60;
+    let lastSyncText = "";
+
+    function updateAutoRefreshBadge() {
+      const el = document.getElementById("autoRefreshInfo");
+      if (!el) return;
+      el.textContent = `🔄 อัปเดตอัตโนมัติใน ${autoRefreshSeconds} วิ` + (lastSyncText ? ` (ล่าสุด ${lastSyncText})` : "");
+    }
+
+    async function runAutoRefresh() {
+      try {
+        await loadReports();
+        if (window.innerWidth > 768) {
+          await loadDashboard();
+        }
+        const now = new Date();
+        lastSyncText = now.toTimeString().slice(0, 8);
+      } catch (err) {
+        console.error("Auto refresh error:", err);
+      }
+    }
+
+    function startAutoRefreshLoop() {
+      const now = new Date();
+      lastSyncText = now.toTimeString().slice(0, 8);
+      autoRefreshSeconds = 60;
+      updateAutoRefreshBadge();
+      setInterval(() => {
+        autoRefreshSeconds -= 1;
+        if (autoRefreshSeconds <= 0) {
+          autoRefreshSeconds = 60;
+          runAutoRefresh();
+        }
+        updateAutoRefreshBadge();
+      }, 1000);
+    }
+
     // Init
     applyTheme(localStorage.getItem("handover_theme") || "light");
     const savedDView = localStorage.getItem("handover_desktop_view") || "dashboard";
@@ -3067,6 +3129,7 @@
     document.getElementById("filterDate").value = getFactoryDate(0);
     selectShift("ALL");
     checkHealth();
+    startAutoRefreshLoop();
     if (new URLSearchParams(location.search).get("action") === "report") {
       openCreateModal();
     }
