@@ -21,5 +21,13 @@
       "type": "image/png",
       "purpose": "any maskable"
     }
+  ],
+  "shortcuts": [
+    {
+      "name": "แจ้งปัญหาด่วน",
+      "short_name": "แจ้งปัญหา",
+      "url": "/?action=report",
+      "icons": [{ "src": "/icon-192.png", "sizes": "192x192" }]
+    }
   ]
 }

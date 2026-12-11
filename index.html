@@ -38,6 +38,148 @@
       --shadow-lg: 0 12px 28px -4px rgba(15, 23, 42, 0.14);
     }
 
+    html[data-theme="dark"] {
+      --bg: #0b1120;
+      --card: #111827;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --border: #1f2937;
+      --auto1: #60a5fa;
+      --auto1-bg: rgba(37, 99, 235, 0.12);
+      --auto1-border: rgba(59, 130, 246, 0.3);
+      --auto2: #2dd4bf;
+      --auto2-bg: rgba(13, 148, 136, 0.12);
+      --auto2-border: rgba(20, 184, 166, 0.3);
+      --critical: #f87171;
+      --critical-bg: rgba(220, 38, 38, 0.16);
+      --high: #fb923c;
+      --high-bg: rgba(234, 88, 12, 0.16);
+      --medium: #facc15;
+      --medium-bg: rgba(202, 138, 4, 0.16);
+      --low: #38bdf8;
+      --low-bg: rgba(2, 132, 199, 0.16);
+      --resolved: #4ade80;
+      --resolved-bg: rgba(22, 163, 74, 0.16);
+      --shadow: 0 4px 16px -2px rgba(0, 0, 0, 0.45), 0 1px 3px rgba(0, 0, 0, 0.3);
+      --shadow-lg: 0 12px 28px -4px rgba(0, 0, 0, 0.65);
+    }
+
+    html[data-theme="dark"] body {
+      background: radial-gradient(circle at top right, rgba(37, 99, 235, 0.14) 0%, transparent 40%),
+                  radial-gradient(circle at top left, rgba(13, 148, 136, 0.12) 0%, transparent 40%),
+                  var(--bg);
+    }
+    html[data-theme="dark"] .filter-group input,
+    html[data-theme="dark"] .filter-group select,
+    html[data-theme="dark"] .field input,
+    html[data-theme="dark"] .field select,
+    html[data-theme="dark"] .field textarea,
+    html[data-theme="dark"] .pill,
+    html[data-theme="dark"] .btn-outline,
+    html[data-theme="dark"] .proc-card,
+    html[data-theme="dark"] .report-card,
+    html[data-theme="dark"] .sev-opt,
+    html[data-theme="dark"] .detail-box,
+    html[data-theme="dark"] .empty-state {
+      background: #1e293b;
+      color: var(--text);
+      border-color: #334155;
+    }
+    html[data-theme="dark"] .pill.active {
+      background: #2563eb;
+      color: #fff;
+      border-color: #2563eb;
+    }
+    html[data-theme="dark"] .swimlane-auto1 {
+      background: linear-gradient(180deg, rgba(37, 99, 235, 0.14) 0%, rgba(17, 24, 39, 0.7) 100%);
+    }
+    html[data-theme="dark"] .swimlane-auto2 {
+      background: linear-gradient(180deg, rgba(13, 148, 136, 0.14) 0%, rgba(17, 24, 39, 0.7) 100%);
+    }
+    html[data-theme="dark"] .modal,
+    html[data-theme="dark"] .modal-head,
+    html[data-theme="dark"] .modal-foot {
+      background: #111827;
+      border-color: #1f2937;
+    }
+    html[data-theme="dark"] .modal-close {
+      background: #1f2937;
+      color: #cbd5e1;
+    }
+    html[data-theme="dark"] .proc-card.has-critical {
+      background: rgba(220, 38, 38, 0.14);
+    }
+    html[data-theme="dark"] .toast {
+      background: #f8fafc;
+      color: #0f172a;
+    }
+
+    /* Quick Report Bar & Chips */
+    .quick-bar {
+      background: linear-gradient(135deg, rgba(37, 99, 235, 0.1), rgba(13, 148, 136, 0.1));
+      border: 1.5px solid var(--auto1-border);
+      border-radius: 14px;
+      padding: 13px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      box-shadow: var(--shadow);
+    }
+    .quick-bar-info {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .quick-bar-info strong { font-size: 0.96rem; }
+    .quick-bar-info span { font-size: 0.78rem; color: var(--muted); }
+    .quick-bar-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+    .proc-add-btn {
+      margin-top: 6px;
+      align-self: flex-start;
+      padding: 3px 8px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      font-size: 0.72rem;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .proc-add-btn:hover {
+      background: #2563eb;
+      color: #fff;
+      border-color: #2563eb;
+    }
+    .quick-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 4px;
+    }
+    .q-chip {
+      padding: 4px 9px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      font-size: 0.75rem;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .q-chip:hover {
+      border-color: #2563eb;
+      color: #2563eb;
+    }
+
     * { box-sizing: border-box; }
     body {
       margin: 0;
@@ -737,6 +879,9 @@
         width: 100%;
         gap: 8px;
       }
+      .topbar-actions .btn-primary {
+        grid-column: 1 / -1;
+      }
       .topbar-actions .btn {
         justify-content: center;
         padding: 9px 10px;
@@ -879,12 +1024,28 @@
     <div class="topbar-actions">
       <button class="btn btn-primary" onclick="openCreateModal()">+ แจ้งปัญหาใหม่</button>
       <button class="btn btn-teal" onclick="openMobileModal()">📱 มือถือ / ติดตั้งแอป</button>
+      <button class="btn btn-dark-outline" id="themeToggleBtn" onclick="toggleTheme()">🌙 โหมดมืด</button>
       <button class="btn btn-dark-outline" onclick="exportCsv()">⬇ Export Excel (CSV)</button>
       <button class="btn btn-dark-outline" onclick="window.print()">🖨 พิมพ์ใบส่งต่อกะ</button>
     </div>
   </header>
 
   <main class="container">
+    <!-- Quick Report Bar -->
+    <section class="quick-bar no-print">
+      <div class="quick-bar-info">
+        <strong>⚡ แจ้งปัญหาด่วน (Quick Report)</strong>
+        <span>กดถ่ายรูปเพื่อเปิดฟอร์มทันที หรือกดปุ่ม <b>+ แจ้ง</b> ที่ Process ด้านล่าง</span>
+      </div>
+      <div class="quick-bar-actions">
+        <label class="btn btn-teal" style="cursor:pointer;">
+          📷 ถ่ายรูปแจ้งปัญหาเลย
+          <input type="file" accept="image/*" capture="environment" multiple hidden onchange="quickCameraReport(this.files); this.value='';" />
+        </label>
+        <button class="btn btn-primary" onclick="openCreateModal()">⚡ กรอกแจ้งปัญหาทันที</button>
+      </div>
+    </section>
+
     <!-- Filter Bar -->
     <section class="filter-card">
       <div class="filter-group filter-full">
@@ -1048,11 +1209,24 @@
 
           <div class="field">
             <label>รายละเอียดปัญหา (เกิดอะไรขึ้น) *</label>
+            <div class="quick-chips">
+              <button type="button" class="q-chip" onclick="appendChip('fDesc', 'เครื่องหยุด Alarm')">+ เครื่องหยุด Alarm</button>
+              <button type="button" class="q-chip" onclick="appendChip('fDesc', 'ชิ้นงานติดขัด (Jam)')">+ ชิ้นงานติดขัด</button>
+              <button type="button" class="q-chip" onclick="appendChip('fDesc', 'สแกน QR/DMC ไม่ผ่าน')">+ สแกน QR ไม่ผ่าน</button>
+              <button type="button" class="q-chip" onclick="appendChip('fDesc', 'ค่าไม่ได้ Spec / NG สูง')">+ ค่าไม่ได้ Spec</button>
+              <button type="button" class="q-chip" onclick="appendChip('fDesc', 'Sensor ผิดพลาด')">+ Sensor ผิดพลาด</button>
+            </div>
             <textarea id="fDesc" placeholder="อธิบายอาการที่พบ เช่น เครื่องหยุด Alarm อะไร ชิ้นงานติดขัดตรงไหน..." required></textarea>
           </div>
 
           <div class="field">
             <label>วิธีแก้ไข / สิ่งที่ดำเนินการไปแล้ว *</label>
+            <div class="quick-chips">
+              <button type="button" class="q-chip" onclick="appendChip('fAction', 'Reset เครื่องแล้วเดินต่อได้')">+ Reset เครื่อง</button>
+              <button type="button" class="q-chip" onclick="appendChip('fAction', 'ทำความสะอาด Sensor / Jig แล้ว')">+ ทำความสะอาด Sensor/Jig</button>
+              <button type="button" class="q-chip" onclick="appendChip('fAction', 'ปรับตั้งตำแหน่งใหม่แล้ว')">+ ปรับตำแหน่งใหม่</button>
+              <button type="button" class="q-chip" onclick="appendChip('fAction', 'แจ้งช่างเข้าตรวจสอบ / รออะไหล่')">+ แจ้งช่าง/รออะไหล่</button>
+            </div>
             <textarea id="fAction" placeholder="ระบุวิธีแก้ไข เช่น Reset เครื่อง, เปลี่ยน Nozzle, ปรับ Sensor หรือยังรออะไหล่..." required></textarea>
           </div>
 
@@ -1403,6 +1577,7 @@
           <span class="proc-num">${proc.num}</span>
           <span class="proc-name">${proc.name}</span>
           <span class="proc-sub">${proc.sub}</span>
+          <button type="button" class="proc-add-btn no-print" onclick="event.stopPropagation(); openCreateModal('${lineName}', '${proc.id}')">+ แจ้ง</button>
           ${matches.length > 0 ? `<span class="proc-count c-${maxSev}">${matches.length}</span>` : ""}
         `;
         container.appendChild(card);
@@ -1719,10 +1894,43 @@
       window.location.href = `/api/export?${qs.toString()}`;
     }
 
+    function applyTheme(theme) {
+      document.documentElement.setAttribute("data-theme", theme);
+      localStorage.setItem("handover_theme", theme);
+      const btn = document.getElementById("themeToggleBtn");
+      if (btn) btn.textContent = theme === "dark" ? "☀️ โหมดสว่าง" : "🌙 โหมดมืด";
+      const meta = document.querySelector('meta[name="theme-color"]');
+      if (meta) meta.setAttribute("content", theme === "dark" ? "#0b1120" : "#0f172a");
+    }
+
+    function toggleTheme() {
+      const cur = document.documentElement.getAttribute("data-theme") || "light";
+      applyTheme(cur === "dark" ? "light" : "dark");
+    }
+
+    function appendChip(fieldId, text) {
+      const el = document.getElementById(fieldId);
+      if (!el) return;
+      const cur = el.value.trim();
+      el.value = cur ? `${cur}\n- ${text}` : text;
+      el.focus();
+    }
+
+    async function quickCameraReport(files) {
+      if (!files || !files.length) return;
+      openCreateModal();
+      await handlePhotoFiles(files);
+      showToast("📷 แนบรูปแล้ว กรอกรายละเอียดต่อได้เลย");
+    }
+
     // Init
+    applyTheme(localStorage.getItem("handover_theme") || "light");
     document.getElementById("filterDate").value = getFactoryDate(0);
     selectShift("ALL");
     checkHealth();
+    if (new URLSearchParams(location.search).get("action") === "report") {
+      openCreateModal();
+    }
   </script>
 </body>
 </html>
