@@ -182,6 +182,11 @@ class HandoverHandler(BaseHTTPRequestHandler):
             self._handle_list_reports(qs)
             return
 
+        if path == "/api/analytics":
+            qs = parse_qs(parsed.query)
+            self._handle_analytics(qs)
+            return
+
         if path == "/api/export":
             qs = parse_qs(parsed.query)
             self._handle_export_csv(qs)
@@ -271,6 +276,135 @@ class HandoverHandler(BaseHTTPRequestHandler):
     def _handle_list_reports(self, qs: dict) -> None:
         items = self._query_reports(qs)
         self._send_json(200, {"items": items, "count": len(items)})
+
+    def _handle_analytics(self, qs: dict) -> None:
+        try:
+            days = int((qs.get("days") or ["7"])[0])
+        except ValueError:
+            days = 7
+        days = max(1, min(days, 90))
+        line_val = (qs.get("line") or ["ALL"])[0].strip()
+
+        now = datetime.now()
+        if now.hour < 7:
+            now = now - timedelta(days=1)
+        end_date = now.date()
+        start_date = end_date - timedelta(days=days - 1)
+        start_str = start_date.strftime("%Y-%m-%d")
+        end_str = end_date.strftime("%Y-%m-%d")
+
+        clauses = ["report_date >= ?", "report_date <= ?"]
+        params = [start_str, end_str]
+        if line_val and line_val != "ALL":
+            clauses.append("line_name = ?")
+            params.append(line_val)
+
+        conn = get_conn()
+        try:
+            rows = conn.execute(
+                f"SELECT * FROM reports WHERE {' AND '.join(clauses)} ORDER BY report_date DESC, id DESC",
+                params,
+            ).fetchall()
+            items = [row_to_dict(r) for r in rows]
+        finally:
+            conn.close()
+
+        summary = {
+            "total": len(items),
+            "critical": 0,
+            "high": 0,
+            "medium": 0,
+            "low": 0,
+            "pending": 0,
+            "monitoring": 0,
+            "resolved": 0,
+            "auto1": 0,
+            "auto2": 0,
+            "morning": 0,
+            "night": 0,
+            "resolveRate": 0.0,
+        }
+
+        daily_map = {}
+        for i in range(days):
+            d_str = (start_date + timedelta(days=i)).strftime("%Y-%m-%d")
+            daily_map[d_str] = {"date": d_str, "total": 0, "criticalHigh": 0, "resolved": 0, "open": 0}
+
+        proc_map = {}
+        unresolved = []
+        sev_weight = {"critical": 4, "high": 3, "medium": 2, "low": 1}
+
+        for it in items:
+            sev = it.get("severity", "medium")
+            st = it.get("status", "pending")
+            ln = it.get("line_name", "")
+            sh = it.get("shift", "")
+            dt = it.get("report_date", "")
+
+            if sev in summary:
+                summary[sev] += 1
+            if st in summary:
+                summary[st] += 1
+            if ln == "Automation 1":
+                summary["auto1"] += 1
+            elif ln == "Automation 2":
+                summary["auto2"] += 1
+            if sh == "MORNING":
+                summary["morning"] += 1
+            elif sh == "NIGHT":
+                summary["night"] += 1
+
+            if dt in daily_map:
+                dm = daily_map[dt]
+                dm["total"] += 1
+                if sev in ("critical", "high"):
+                    dm["criticalHigh"] += 1
+                if st == "resolved":
+                    dm["resolved"] += 1
+                else:
+                    dm["open"] += 1
+
+            pid = it.get("process_id", "")
+            if pid not in proc_map:
+                proc_map[pid] = {
+                    "process_id": pid,
+                    "process_name": it.get("process_name", pid),
+                    "line_name": ln,
+                    "total": 0,
+                    "criticalHigh": 0,
+                    "openCount": 0,
+                }
+            pm = proc_map[pid]
+            pm["total"] += 1
+            if sev in ("critical", "high"):
+                pm["criticalHigh"] += 1
+            if st != "resolved":
+                pm["openCount"] += 1
+
+            if st != "resolved":
+                unresolved.append(it)
+
+        if summary["total"] > 0:
+            summary["resolveRate"] = round((summary["resolved"] / summary["total"]) * 100, 1)
+
+        top_processes = sorted(proc_map.values(), key=lambda x: (-x["total"], -x["criticalHigh"]))[:8]
+        unresolved.sort(key=lambda x: (-sev_weight.get(x.get("severity", ""), 0), x.get("report_date", "")), reverse=False)
+        # Sort unresolved: highest severity first, newest date/id first
+        unresolved.sort(key=lambda x: (sev_weight.get(x.get("severity", ""), 0), x.get("report_date", ""), x.get("id", 0)), reverse=True)
+
+        self._send_json(
+            200,
+            {
+                "days": days,
+                "startDate": start_str,
+                "endDate": end_str,
+                "line": line_val,
+                "summary": summary,
+                "dailyTrend": list(daily_map.values()),
+                "topProcesses": top_processes,
+                "unresolved": unresolved[:20],
+            },
+        )
 
     def _handle_create_report(self) -> None:
         try:

@@ -1320,15 +1320,296 @@
       }
     }
 
+    /* Desktop-Only Executive Dashboard Styles */
+    .desktop-view-switch {
+      display: inline-flex;
+      background: rgba(255, 255, 255, 0.1);
+      padding: 4px;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      gap: 4px;
+    }
+    .dview-btn {
+      border: none;
+      background: transparent;
+      color: #cbd5e1;
+      padding: 6px 14px;
+      border-radius: 7px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      font-family: inherit;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .dview-btn:hover { color: #fff; }
+    .dview-btn.active {
+      background: #fff;
+      color: #0f172a;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+    }
+    html[data-theme="dark"] .dview-btn.active {
+      background: #2563eb;
+      color: #fff;
+    }
+
+    #desktopDashboardView {
+      display: none;
+      flex-direction: column;
+      gap: 18px;
+    }
+    @media (min-width: 769px) {
+      body[data-desktop-view="dashboard"] #desktopDashboardView { display: flex; }
+      body[data-desktop-view="dashboard"] .main-ops-view { display: none; }
+      body[data-desktop-view="operations"] #desktopDashboardView { display: none; }
+      body[data-desktop-view="operations"] .main-ops-view { display: flex; flex-direction: column; gap: 18px; }
+    }
+    @media (max-width: 768px) {
+      .desktop-view-switch,
+      #desktopDashboardView { display: none !important; }
+      .main-ops-view { display: contents !important; }
+    }
+
+    .dash-toolbar {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px 20px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+    .dash-toolbar-title h2 { margin: 0; font-size: 1.15rem; font-weight: 800; }
+    .dash-toolbar-title p { margin: 2px 0 0; font-size: 0.82rem; color: var(--muted); }
+    .dash-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+    .dash-seg {
+      display: inline-flex;
+      background: var(--bg);
+      padding: 4px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      gap: 4px;
+    }
+    .dash-seg button {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      padding: 6px 12px;
+      border-radius: 7px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      font-family: inherit;
+      cursor: pointer;
+    }
+    .dash-seg button.active {
+      background: var(--card);
+      color: var(--text);
+      box-shadow: 0 1px 4px rgba(15, 23, 42, 0.1);
+    }
+    html[data-theme="dark"] .dash-seg button.active {
+      background: #2563eb;
+      color: #fff;
+    }
+
+    .dash-kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 14px;
+    }
+    .dash-kpi {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-top: 4px solid #3b82f6;
+      border-radius: 14px;
+      padding: 16px 18px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+    .dash-kpi.dk-red { border-top-color: var(--critical); }
+    .dash-kpi.dk-orange { border-top-color: var(--high); }
+    .dash-kpi.dk-green { border-top-color: var(--resolved); }
+    .dash-kpi.dk-teal { border-top-color: var(--auto2); }
+    .dash-kpi-lbl { font-size: 0.8rem; color: var(--muted); font-weight: 700; }
+    .dash-kpi-num { font-size: 1.95rem; font-weight: 800; line-height: 1.1; font-variant-numeric: tabular-nums; }
+    .dash-kpi-sub { font-size: 0.76rem; color: var(--muted); }
+    .dash-progress {
+      height: 7px;
+      border-radius: 999px;
+      background: var(--bg);
+      overflow: hidden;
+      margin-top: 4px;
+    }
+    .dash-progress-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #16a34a, #22c55e);
+      transition: width 0.3s ease;
+    }
+
+    .dash-row-2 {
+      display: grid;
+      grid-template-columns: 1.55fr 1fr;
+      gap: 16px;
+    }
+    .dash-row-equal {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+    .dash-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px 20px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .dash-card-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+    .dash-card-head h3 { margin: 0; font-size: 0.98rem; font-weight: 800; }
+    .dash-card-head span { font-size: 0.78rem; color: var(--muted); }
+
+    /* Donut & Legend */
+    .donut-wrap {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 24px;
+      flex: 1;
+      min-height: 210px;
+    }
+    .donut-legend {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      min-width: 155px;
+    }
+    .legend-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 0.85rem;
+    }
+    .legend-left { display: flex; align-items: center; gap: 8px; font-weight: 600; }
+    .legend-dot { width: 11px; height: 11px; border-radius: 3px; flex-shrink: 0; }
+
+    /* Pareto Horizontal Bars */
+    .pareto-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .pareto-item {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      padding: 8px 10px;
+      border-radius: 10px;
+      background: var(--bg);
+      cursor: pointer;
+      transition: transform 0.12s ease, border-color 0.12s ease;
+      border: 1px solid transparent;
+    }
+    .pareto-item:hover {
+      border-color: var(--auto1);
+      transform: translateX(2px);
+    }
+    .pareto-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.84rem;
+      font-weight: 700;
+    }
+    .pareto-track {
+      height: 8px;
+      border-radius: 999px;
+      background: var(--border);
+      overflow: hidden;
+    }
+    .pareto-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #2563eb, #0d9488);
+    }
+    .pareto-fill.auto2 { background: linear-gradient(90deg, #0d9488, #14b8a6); }
+
+    /* Split Comparison Bars */
+    .split-box {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      padding: 14px;
+      border-radius: 12px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+    }
+    .split-labels {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.85rem;
+      font-weight: 700;
+    }
+    .split-bar {
+      height: 14px;
+      border-radius: 999px;
+      overflow: hidden;
+      display: flex;
+      background: var(--border);
+    }
+
+    /* Executive Table */
+    .dash-table-wrap {
+      overflow-x: auto;
+    }
+    .dash-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.85rem;
+    }
+    .dash-table th {
+      text-align: left;
+      padding: 10px 12px;
+      font-size: 0.76rem;
+      color: var(--muted);
+      border-bottom: 2px solid var(--border);
+      background: var(--bg);
+      white-space: nowrap;
+    }
+    .dash-table td {
+      padding: 11px 12px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+    .dash-table tr:hover td {
+      background: rgba(37, 99, 235, 0.04);
+    }
+
     @media print {
-      .topbar-actions, .mobile-header-icons, .mobile-bottom-nav, .mobile-filter-chips, .filter-card, .no-print, .btn, .toast { display: none !important; }
+      .topbar-actions, .desktop-view-switch, .mobile-header-icons, .mobile-bottom-nav, .mobile-filter-chips, .filter-card, .no-print, .btn, .toast { display: none !important; }
       body { background: #fff; }
       .container { max-width: 100%; padding: 0; }
       .report-card { break-inside: avoid; }
     }
   </style>
 </head>
-<body data-mobile-tab="feed">
+<body data-mobile-tab="feed" data-desktop-view="dashboard">
   <header class="topbar">
     <div class="topbar-brand">
       <img src="/icon-192.png" alt="Logo" class="topbar-logo" />
@@ -1336,6 +1617,10 @@
         <h1>รายงานปัญหาต่อกะ <span class="desktop-subtitle-extra">(Shift Handover)</span></h1>
         <p><span class="status-dot"></span> Automation 1 &amp; 2 <span class="desktop-subtitle-extra">| <span id="lanInfo">กำลังเชื่อมต่อ...</span></span></p>
       </div>
+    </div>
+    <div class="desktop-view-switch no-print" id="desktopViewSwitch">
+      <button type="button" class="dview-btn active" data-dview="dashboard" onclick="switchDesktopView('dashboard')">📊 แดชบอร์ดภาพรวม</button>
+      <button type="button" class="dview-btn" data-dview="operations" onclick="switchDesktopView('operations')">📋 รายงานต่อกะ &amp; Process</button>
     </div>
     <div class="topbar-actions">
       <button class="btn btn-primary" onclick="openCreateModal()">+ แจ้งปัญหาใหม่</button>
@@ -1351,6 +1636,123 @@
   </header>
 
   <main class="container">
+    <!-- ==================== DESKTOP-ONLY EXECUTIVE DASHBOARD ==================== -->
+    <section id="desktopDashboardView" aria-label="แดชบอร์ดภาพรวมบนคอมพิวเตอร์">
+      <div class="dash-toolbar no-print">
+        <div class="dash-toolbar-title">
+          <h2>📊 แดชบอร์ดวิเคราะห์ปัญหาต่อกะ (PC Dashboard)</h2>
+          <p id="dashRangeSubtitle">กำลังโหลดข้อมูล...</p>
+        </div>
+        <div class="dash-controls">
+          <div class="dash-seg" id="dashDaysSeg">
+            <button type="button" data-days="1" onclick="setDashDays(1)">วันนี้</button>
+            <button type="button" class="active" data-days="7" onclick="setDashDays(7)">7 วัน</button>
+            <button type="button" data-days="14" onclick="setDashDays(14)">14 วัน</button>
+            <button type="button" data-days="30" onclick="setDashDays(30)">30 วัน</button>
+          </div>
+          <div class="dash-seg" id="dashLineSeg">
+            <button type="button" class="active" data-dline="ALL" onclick="setDashLine('ALL')">ทั้ง 2 ไลน์</button>
+            <button type="button" data-dline="Automation 1" onclick="setDashLine('Automation 1')">Auto 1</button>
+            <button type="button" data-dline="Automation 2" onclick="setDashLine('Automation 2')">Auto 2</button>
+          </div>
+          <button type="button" class="btn btn-outline btn-sm" onclick="loadDashboard()">🔄 รีเฟรช</button>
+        </div>
+      </div>
+
+      <!-- 5 Executive KPI Cards -->
+      <div class="dash-kpi-grid">
+        <div class="dash-kpi">
+          <span class="dash-kpi-lbl">📋 ปัญหาทั้งหมดในช่วงเวลา</span>
+          <span class="dash-kpi-num" id="dkTotal">0</span>
+          <span class="dash-kpi-sub" id="dkTotalSub">รายการที่รายงาน</span>
+        </div>
+        <div class="dash-kpi dk-red">
+          <span class="dash-kpi-lbl">🚨 ระดับวิกฤต / สูง</span>
+          <span class="dash-kpi-num" style="color:var(--critical)" id="dkCritHigh">0</span>
+          <span class="dash-kpi-sub" id="dkCritSub">วิกฤต 0 • สูง 0</span>
+        </div>
+        <div class="dash-kpi dk-orange">
+          <span class="dash-kpi-lbl">⏳ งานค้างส่งต่อ (Open)</span>
+          <span class="dash-kpi-num" style="color:var(--high)" id="dkOpen">0</span>
+          <span class="dash-kpi-sub" id="dkOpenSub">ยังไม่จบ 0 • เฝ้าระวัง 0</span>
+        </div>
+        <div class="dash-kpi dk-green">
+          <span class="dash-kpi-lbl">✅ อัตราแก้ไขจบ (Resolve Rate)</span>
+          <span class="dash-kpi-num" style="color:var(--resolved)" id="dkRate">0%</span>
+          <div class="dash-progress"><div class="dash-progress-fill" id="dkRateBar" style="width:0%"></div></div>
+        </div>
+        <div class="dash-kpi dk-teal">
+          <span class="dash-kpi-lbl">🌗 สัดส่วนกะ (เช้า / ดึก)</span>
+          <span class="dash-kpi-num" id="dkShiftSplit" style="font-size:1.45rem;">☀️ 0 / 🌙 0</span>
+          <span class="dash-kpi-sub" id="dkLineSplit">Auto 1: 0 • Auto 2: 0</span>
+        </div>
+      </div>
+
+      <!-- Row 2: Daily Trend Bar Chart + Severity Donut -->
+      <div class="dash-row-2">
+        <div class="dash-card">
+          <div class="dash-card-head">
+            <h3>📈 แนวโน้มปัญหารายวัน (Daily Issue Trend)</h3>
+            <span>🟢 แก้ไขจบแล้ว &nbsp;|&nbsp; 🟠 ค้างส่งต่อ / เฝ้าระวัง</span>
+          </div>
+          <div id="dashTrendChart" style="width:100%; min-height:220px;"></div>
+        </div>
+
+        <div class="dash-card">
+          <div class="dash-card-head">
+            <h3>🎯 สัดส่วนระดับความรุนแรง</h3>
+            <span>แยกตามระดับปัญหา</span>
+          </div>
+          <div class="donut-wrap" id="dashDonutWrap"></div>
+        </div>
+      </div>
+
+      <!-- Row 3: Top Processes Pareto + Line & Shift Comparison -->
+      <div class="dash-row-equal">
+        <div class="dash-card">
+          <div class="dash-card-head">
+            <h3>🏆 Top Process ที่เกิดปัญหาบ่อย (Pareto)</h3>
+            <span>คลิกเพื่อไปดูรายการของ Process นั้น</span>
+          </div>
+          <div class="pareto-list" id="dashParetoList"></div>
+        </div>
+
+        <div class="dash-card">
+          <div class="dash-card-head">
+            <h3>🏭 เปรียบเทียบไลน์ &amp; กะการทำงาน</h3>
+            <span>สัดส่วน Automation 1 vs 2 และกะเช้า vs กะดึก</span>
+          </div>
+          <div id="dashComparisonBox" style="display:flex; flex-direction:column; gap:14px;"></div>
+        </div>
+      </div>
+
+      <!-- Row 4: Live Open Handover Queue Table -->
+      <div class="dash-card">
+        <div class="dash-card-head">
+          <h3>⏳ รายการงานค้างที่ต้องติดตามต่อกะ (<span id="dashOpenCount">0</span> รายการ)</h3>
+          <button type="button" class="btn btn-outline btn-sm no-print" onclick="switchDesktopView('operations')">ดูรายการทั้งหมด →</button>
+        </div>
+        <div class="dash-table-wrap">
+          <table class="dash-table">
+            <thead>
+              <tr>
+                <th>วันที่ / กะ</th>
+                <th>ไลน์ / Process</th>
+                <th>ระดับ</th>
+                <th>ปัญหาที่เกิดขึ้น</th>
+                <th>การแก้ไข / หมายเหตุส่งต่อ</th>
+                <th>สถานะ / ผู้รายงาน</th>
+                <th class="no-print">จัดการ</th>
+              </tr>
+            </thead>
+            <tbody id="dashOpenTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== MAIN OPERATIONS VIEW ==================== -->
+    <div class="main-ops-view">
     <!-- Quick Report Bar -->
     <section class="quick-bar no-print">
       <div class="quick-bar-info">
@@ -1489,6 +1891,7 @@
       </div>
       <div class="report-list" id="reportList"></div>
     </section>
+    </div> <!-- /.main-ops-view -->
   </main>
 
   <!-- Create Report Modal -->
@@ -2290,6 +2693,7 @@
         closeCreateModal();
         document.getElementById("filterDate").value = payload.report_date;
         await loadReports();
+        loadDashboard();
         showToast("✅ บันทึกรายงานปัญหาเรียบร้อยแล้ว");
       } finally {
         btn.disabled = false;
@@ -2299,7 +2703,7 @@
 
     // Update Modal
     function openUpdateModal(id) {
-      const item = allItems.find(x => x.id === id);
+      const item = allItems.find(x => x.id === id) || dashUnresolvedItems.find(x => x.id === id);
       if (!item) return;
       document.getElementById("uId").value = id;
       document.getElementById("uStatus").value = item.status;
@@ -2335,13 +2739,17 @@
       }
       closeUpdateModal();
       await loadReports();
+      loadDashboard();
       showToast("✅ อัปเดตสถานะเรียบร้อยแล้ว");
     }
 
     async function deleteReport(id) {
       if (!confirm("ต้องการลบรายงานนี้ใช่หรือไม่?")) return;
       const res = await fetch(`/api/reports/${id}`, { method: "DELETE" });
-      if (res.ok) await loadReports();
+      if (res.ok) {
+        await loadReports();
+        loadDashboard();
+      }
     }
 
     function openLightbox(url) {
@@ -2388,8 +2796,274 @@
       showToast("📷 แนบรูปแล้ว กรอกรายละเอียดต่อได้เลย");
     }
 
+    // ==================== DESKTOP EXECUTIVE DASHBOARD LOGIC ====================
+    let dashDays = 7;
+    let dashLine = "ALL";
+    let dashUnresolvedItems = [];
+
+    function switchDesktopView(view) {
+      document.body.setAttribute("data-desktop-view", view);
+      localStorage.setItem("handover_desktop_view", view);
+      document.querySelectorAll("#desktopViewSwitch .dview-btn").forEach(b => {
+        b.classList.toggle("active", b.dataset.dview === view);
+      });
+      if (view === "dashboard") {
+        loadDashboard();
+      }
+    }
+
+    function setDashDays(days) {
+      dashDays = days;
+      document.querySelectorAll("#dashDaysSeg button").forEach(b => {
+        b.classList.toggle("active", Number(b.dataset.days) === days);
+      });
+      loadDashboard();
+    }
+
+    function setDashLine(line) {
+      dashLine = line;
+      document.querySelectorAll("#dashLineSeg button").forEach(b => {
+        b.classList.toggle("active", b.dataset.dline === line);
+      });
+      loadDashboard();
+    }
+
+    async function loadDashboard() {
+      if (window.innerWidth <= 768) return;
+      try {
+        const qs = new URLSearchParams({ days: String(dashDays), line: dashLine });
+        const res = await fetch(`/api/analytics?${qs.toString()}`);
+        if (!res.ok) return;
+        const data = await res.json();
+        dashUnresolvedItems = data.unresolved || [];
+        renderDashboard(data);
+      } catch (err) {
+        console.error("Dashboard load error:", err);
+      }
+    }
+
+    function renderDashboard(data) {
+      const s = data.summary;
+      const lineTxt = data.line === "ALL" ? "ทั้ง Automation 1 และ Automation 2" : data.line;
+      document.getElementById("dashRangeSubtitle").textContent =
+        `ช่วงข้อมูล ${data.startDate} ถึง ${data.endDate} (${data.days} วัน) • ${lineTxt}`;
+
+      document.getElementById("dkTotal").textContent = s.total;
+      document.getElementById("dkTotalSub").textContent = `เฉลี่ย ${(s.total / Math.max(1, data.days)).toFixed(1)} รายการ/วัน`;
+      document.getElementById("dkCritHigh").textContent = s.critical + s.high;
+      document.getElementById("dkCritSub").textContent = `วิกฤต ${s.critical} • สูง ${s.high}`;
+      const openCnt = s.pending + s.monitoring;
+      document.getElementById("dkOpen").textContent = openCnt;
+      document.getElementById("dkOpenSub").textContent = `ยังไม่จบ ${s.pending} • เฝ้าระวัง ${s.monitoring}`;
+      document.getElementById("dkRate").textContent = `${s.resolveRate}%`;
+      document.getElementById("dkRateBar").style.width = `${s.resolveRate}%`;
+      document.getElementById("dkShiftSplit").textContent = `☀️ ${s.morning} / 🌙 ${s.night}`;
+      document.getElementById("dkLineSplit").textContent = `Auto 1: ${s.auto1} • Auto 2: ${s.auto2}`;
+
+      renderDashTrend(data.dailyTrend || []);
+      renderDashDonut(s);
+      renderDashPareto(data.topProcesses || []);
+      renderDashComparison(s);
+      renderDashOpenTable(data.unresolved || []);
+    }
+
+    function renderDashTrend(daysArr) {
+      const el = document.getElementById("dashTrendChart");
+      if (!daysArr.length) {
+        el.innerHTML = `<div class="empty-state">ไม่มีข้อมูลในช่วงเวลานี้</div>`;
+        return;
+      }
+      const maxVal = Math.max(4, ...daysArr.map(d => d.total));
+      const w = 680, h = 210, padL = 34, padR = 14, padT = 22, padB = 30;
+      const chartW = w - padL - padR;
+      const chartH = h - padT - padB;
+      const slot = chartW / daysArr.length;
+      const barW = Math.max(8, Math.min(34, slot * 0.56));
+
+      let gridSvg = "";
+      for (let i = 0; i <= 4; i++) {
+        const val = Math.round((maxVal * i) / 4);
+        const y = padT + chartH - (chartH * i) / 4;
+        gridSvg += `<line x1="${padL}" y1="${y}" x2="${w - padR}" y2="${y}" stroke="var(--border)" stroke-dasharray="3,3" />`;
+        gridSvg += `<text x="${padL - 6}" y="${y + 4}" text-anchor="end" font-size="10" fill="var(--muted)">${val}</text>`;
+      }
+
+      let barsSvg = "";
+      const stepLabel = daysArr.length > 15 ? 3 : (daysArr.length > 9 ? 2 : 1);
+      daysArr.forEach((d, idx) => {
+        const cx = padL + idx * slot + slot / 2;
+        const x = cx - barW / 2;
+        const resH = (d.resolved / maxVal) * chartH;
+        const openH = (d.open / maxVal) * chartH;
+        const yRes = padT + chartH - resH;
+        const yOpen = yRes - openH;
+
+        if (d.resolved > 0) {
+          barsSvg += `<rect x="${x}" y="${yRes}" width="${barW}" height="${resH}" rx="3" fill="#22c55e"><title>${d.date}: แก้ไขจบ ${d.resolved}</title></rect>`;
+        }
+        if (d.open > 0) {
+          barsSvg += `<rect x="${x}" y="${yOpen}" width="${barW}" height="${openH}" rx="3" fill="#f97316"><title>${d.date}: ค้างส่งต่อ ${d.open}</title></rect>`;
+        }
+        if (d.total > 0) {
+          barsSvg += `<text x="${cx}" y="${Math.max(12, yOpen - 5)}" text-anchor="middle" font-size="11" font-weight="700" fill="var(--text)">${d.total}</text>`;
+        }
+        if (idx % stepLabel === 0 || idx === daysArr.length - 1) {
+          const shortDate = d.date.slice(5).split("-").reverse().join("/");
+          barsSvg += `<text x="${cx}" y="${h - 8}" text-anchor="middle" font-size="10" fill="var(--muted)">${shortDate}</text>`;
+        }
+      });
+
+      el.innerHTML = `<svg viewBox="0 0 ${w} ${h}" style="width:100%; height:220px; display:block;">${gridSvg}${barsSvg}</svg>`;
+    }
+
+    function renderDashDonut(s) {
+      const wrap = document.getElementById("dashDonutWrap");
+      const segs = [
+        { key: "critical", label: "วิกฤต (Critical)", val: s.critical, color: "#dc2626" },
+        { key: "high", label: "สูง (High)", val: s.high, color: "#ea580c" },
+        { key: "medium", label: "ปานกลาง (Medium)", val: s.medium, color: "#eab308" },
+        { key: "low", label: "ต่ำ (Low)", val: s.low, color: "#0284c7" }
+      ];
+      const total = s.total;
+      const r = 64, circ = 2 * Math.PI * r;
+      let offset = 0;
+      let circles = `<circle cx="85" cy="85" r="${r}" fill="none" stroke="var(--border)" stroke-width="22" />`;
+      if (total > 0) {
+        for (const seg of segs) {
+          if (seg.val <= 0) continue;
+          const dash = (seg.val / total) * circ;
+          circles += `<circle cx="85" cy="85" r="${r}" fill="none" stroke="${seg.color}" stroke-width="22" stroke-dasharray="${dash} ${circ - dash}" stroke-dashoffset="${-offset}" transform="rotate(-90 85 85)" />`;
+          offset += dash;
+        }
+      }
+      const legendHtml = segs.map(seg => {
+        const pct = total > 0 ? Math.round((seg.val / total) * 100) : 0;
+        return `<div class="legend-row"><span class="legend-left"><span class="legend-dot" style="background:${seg.color}"></span>${seg.label}</span><strong>${seg.val} <span style="color:var(--muted); font-weight:500;">(${pct}%)</span></strong></div>`;
+      }).join("");
+
+      wrap.innerHTML = `
+        <svg width="170" height="170" viewBox="0 0 170 170">
+          ${circles}
+          <text x="85" y="81" text-anchor="middle" font-size="24" font-weight="800" fill="var(--text)">${total}</text>
+          <text x="85" y="100" text-anchor="middle" font-size="11" font-weight="600" fill="var(--muted)">รายการรวม</text>
+        </svg>
+        <div class="donut-legend">${legendHtml}</div>
+      `;
+    }
+
+    function renderDashPareto(procs) {
+      const el = document.getElementById("dashParetoList");
+      if (!procs.length) {
+        el.innerHTML = `<div class="empty-state" style="padding:24px;">ยังไม่มีข้อมูลปัญหาในช่วงเวลานี้</div>`;
+        return;
+      }
+      const maxC = Math.max(1, procs[0].total);
+      el.innerHTML = procs.map((p, idx) => {
+        const pct = Math.round((p.total / maxC) * 100);
+        const isA2 = p.line_name === "Automation 2";
+        const badgeCls = isA2 ? "badge-auto2" : "badge-auto1";
+        return `
+          <div class="pareto-item" onclick="jumpToProcessFromDash('${escapeHtml(p.process_id)}', '${escapeHtml(p.process_name)}')">
+            <div class="pareto-top">
+              <span>#${idx + 1} ${escapeHtml(p.process_name)} <span class="badge ${badgeCls}" style="font-size:0.68rem; padding:2px 7px; margin-left:4px;">${escapeHtml(p.line_name)}</span></span>
+              <span>${p.total} ครั้ง ${p.criticalHigh > 0 ? `<span style="color:var(--critical); font-size:0.76rem;">(วิกฤต/สูง ${p.criticalHigh})</span>` : ""}</span>
+            </div>
+            <div class="pareto-track"><div class="pareto-fill ${isA2 ? "auto2" : ""}" style="width:${pct}%"></div></div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function jumpToProcessFromDash(procId, procName) {
+      switchDesktopView("operations");
+      selectedProcessId = procId;
+      document.getElementById("selectedProcessLabel").textContent = `กำลังกรอง: ${procName}`;
+      document.getElementById("clearProcBtn").style.display = "inline-flex";
+      document.getElementById("reportThisProcBtn").style.display = "inline-flex";
+      renderAll();
+    }
+
+    function renderDashComparison(s) {
+      const el = document.getElementById("dashComparisonBox");
+      const lineTot = Math.max(1, s.auto1 + s.auto2);
+      const a1Pct = Math.round((s.auto1 / lineTot) * 100);
+      const a2Pct = s.auto1 + s.auto2 > 0 ? (100 - a1Pct) : 0;
+
+      const shTot = Math.max(1, s.morning + s.night);
+      const mPct = Math.round((s.morning / shTot) * 100);
+      const nPct = s.morning + s.night > 0 ? (100 - mPct) : 0;
+
+      const stTot = Math.max(1, s.resolved + s.monitoring + s.pending);
+      const rPct = Math.round((s.resolved / stTot) * 100);
+      const monPct = Math.round((s.monitoring / stTot) * 100);
+      const penPct = (s.resolved + s.monitoring + s.pending) > 0 ? Math.max(0, 100 - rPct - monPct) : 0;
+
+      el.innerHTML = `
+        <div class="split-box">
+          <div class="split-labels">
+            <span style="color:var(--auto1);">🔵 Automation 1: ${s.auto1} (${a1Pct}%)</span>
+            <span style="color:var(--auto2);">🟢 Automation 2: ${s.auto2} (${a2Pct}%)</span>
+          </div>
+          <div class="split-bar">
+            <div style="width:${a1Pct}%; background:#2563eb;"></div>
+            <div style="width:${a2Pct}%; background:#0d9488;"></div>
+          </div>
+        </div>
+
+        <div class="split-box">
+          <div class="split-labels">
+            <span>☀️ กะเช้า (07–19): ${s.morning} (${mPct}%)</span>
+            <span>🌙 กะดึก (19–07): ${s.night} (${nPct}%)</span>
+          </div>
+          <div class="split-bar">
+            <div style="width:${mPct}%; background:#f59e0b;"></div>
+            <div style="width:${nPct}%; background:#6366f1;"></div>
+          </div>
+        </div>
+
+        <div class="split-box">
+          <div class="split-labels">
+            <span style="color:var(--resolved);">✅ จบแล้ว ${s.resolved}</span>
+            <span style="color:#b45309;">🔧 เฝ้าระวัง ${s.monitoring}</span>
+            <span style="color:var(--critical);">⏳ ยังไม่จบ ${s.pending}</span>
+          </div>
+          <div class="split-bar">
+            <div style="width:${rPct}%; background:#22c55e;"></div>
+            <div style="width:${monPct}%; background:#f59e0b;"></div>
+            <div style="width:${penPct}%; background:#ef4444;"></div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderDashOpenTable(items) {
+      document.getElementById("dashOpenCount").textContent = items.length;
+      const tbody = document.getElementById("dashOpenTableBody");
+      if (!items.length) {
+        tbody.innerHTML = `<tr><td colspan="7" style="text-align:center; padding:28px; color:var(--muted);">🎉 ไม่มีงานค้างส่งต่อในช่วงเวลานี้ ปิดงานครบทุกรายการแล้ว!</td></tr>`;
+        return;
+      }
+      tbody.innerHTML = items.map(it => {
+        const lineCls = it.line_name === "Automation 1" ? "badge-auto1" : "badge-auto2";
+        const shiftShort = it.shift === "MORNING" ? "☀️ กะเช้า" : "🌙 กะดึก";
+        return `
+          <tr>
+            <td style="white-space:nowrap;"><strong>${escapeHtml(it.report_date)}</strong><br><span style="color:var(--muted); font-size:0.78rem;">${shiftShort}</span></td>
+            <td style="white-space:nowrap;"><span class="badge ${lineCls}">${escapeHtml(it.line_name)}</span><div style="margin-top:4px; font-weight:700;">${escapeHtml(it.process_name)}</div></td>
+            <td style="white-space:nowrap;"><span class="badge badge-sev-${it.severity}">${SEV_LABELS[it.severity] || it.severity}</span></td>
+            <td style="max-width:260px;">${escapeHtml(it.description)}</td>
+            <td style="max-width:260px;">${escapeHtml(it.action_taken)}${it.handover_note ? `<div style="margin-top:4px; font-size:0.78rem; color:#b45309;">📌 ${escapeHtml(it.handover_note)}</div>` : ""}</td>
+            <td style="white-space:nowrap;"><span class="badge badge-status-${it.status}">${STATUS_LABELS[it.status] || it.status}</span><div style="margin-top:4px; font-size:0.78rem; color:var(--muted);">โดย ${escapeHtml(it.reporter)}</div></td>
+            <td class="no-print" style="white-space:nowrap;"><button type="button" class="btn btn-outline btn-sm" onclick="openUpdateModal(${it.id})">🔄 อัปเดต</button></td>
+          </tr>
+        `;
+      }).join("");
+    }
+
     // Init
     applyTheme(localStorage.getItem("handover_theme") || "light");
+    const savedDView = localStorage.getItem("handover_desktop_view") || "dashboard";
+    switchDesktopView(savedDView);
     document.getElementById("filterDate").value = getFactoryDate(0);
     selectShift("ALL");
     checkHealth();
