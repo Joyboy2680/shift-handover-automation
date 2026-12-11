@@ -700,8 +700,167 @@
       border-radius: 12px;
     }
 
+    /* Mobile FAB */
+    .mobile-fab {
+      display: none;
+      position: fixed;
+      right: 16px;
+      bottom: 18px;
+      z-index: 60;
+      border: none;
+      border-radius: 999px;
+      padding: 13px 20px;
+      font-size: 0.95rem;
+      font-weight: 800;
+      font-family: inherit;
+      color: #fff;
+      background: linear-gradient(135deg, #2563eb, #1d4ed8);
+      box-shadow: 0 8px 24px rgba(37, 99, 235, 0.45);
+      cursor: pointer;
+      align-items: center;
+      gap: 6px;
+    }
+    .mobile-fab:active { transform: scale(0.97); }
+
+    @media (max-width: 640px) {
+      .topbar {
+        position: static;
+        padding: 14px 14px;
+        gap: 12px;
+      }
+      .topbar-logo { width: 36px; height: 36px; }
+      .topbar-title h1 { font-size: 1.05rem; }
+      .topbar-title p { font-size: 0.74rem; }
+      .topbar-actions {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        width: 100%;
+        gap: 8px;
+      }
+      .topbar-actions .btn {
+        justify-content: center;
+        padding: 9px 10px;
+        font-size: 0.82rem;
+      }
+
+      .container {
+        padding: 12px 12px 92px;
+        gap: 14px;
+      }
+
+      .filter-card {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+        padding: 13px;
+      }
+      .filter-group { min-width: 0; }
+      .filter-group.filter-full { grid-column: 1 / -1; }
+      .filter-group input,
+      .filter-group select {
+        font-size: 15px;
+        padding: 9px 10px;
+      }
+      .shift-pills {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 6px;
+      }
+      .pill {
+        padding: 9px 6px;
+        font-size: 0.78rem;
+        text-align: center;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+
+      .kpi-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+      }
+      .kpi-card { padding: 12px 13px; }
+      .kpi-label { font-size: 0.76rem; }
+      .kpi-val { font-size: 1.55rem; }
+      .kpi-sub { font-size: 0.71rem; }
+
+      .process-section,
+      .reports-section {
+        padding: 14px 12px;
+      }
+      .section-head h2 { font-size: 0.96rem; }
+      .swimlane { padding: 11px 10px; }
+      .process-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 8px;
+      }
+      .proc-card {
+        padding: 10px;
+        min-height: 70px;
+      }
+      .proc-name { font-size: 0.84rem; }
+      .proc-sub { font-size: 0.71rem; }
+
+      .report-card { padding: 13px 12px; gap: 10px; }
+      .report-body { grid-template-columns: 1fr; gap: 9px; }
+      .photo-thumb { width: 84px; height: 84px; }
+      .report-footer {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 10px;
+      }
+      .report-footer .no-print {
+        display: flex;
+        gap: 8px;
+      }
+      .report-footer .no-print .btn {
+        flex: 1;
+        justify-content: center;
+        padding: 9px 10px;
+      }
+
+      .modal-backdrop {
+        padding: 0;
+        align-items: flex-end;
+      }
+      .modal {
+        border-radius: 18px 18px 0 0;
+        max-height: 92vh;
+      }
+      .modal-body { padding: 16px 14px; }
+      .field input,
+      .field select,
+      .field textarea {
+        font-size: 16px;
+        padding: 11px 12px;
+      }
+      .sev-options {
+        grid-template-columns: 1fr 1fr;
+      }
+      .sev-opt {
+        padding: 11px 8px;
+        font-size: 0.82rem;
+      }
+      .modal-foot {
+        padding: 12px 14px;
+      }
+      .modal-foot .btn {
+        flex: 1;
+        justify-content: center;
+        padding: 11px 12px;
+      }
+
+      .mobile-fab { display: inline-flex; }
+      .toast {
+        left: 14px;
+        right: 14px;
+        bottom: 76px;
+        text-align: center;
+      }
+    }
+
     @media print {
-      .topbar-actions, .filter-card, .no-print, .btn, .toast { display: none !important; }
+      .topbar-actions, .filter-card, .no-print, .btn, .toast, .mobile-fab { display: none !important; }
       body { background: #fff; }
       .container { max-width: 100%; padding: 0; }
       .report-card { break-inside: avoid; }
@@ -728,21 +887,21 @@
   <main class="container">
     <!-- Filter Bar -->
     <section class="filter-card">
-      <div class="filter-group">
+      <div class="filter-group filter-full">
         <label>วันที่ (Production Date)</label>
-        <div style="display:flex; gap:6px;">
-          <input type="date" id="filterDate" onchange="loadReports()" />
+        <div style="display:flex; gap:6px; align-items:center;">
+          <input type="date" id="filterDate" style="flex:1;" onchange="loadReports()" />
           <button class="btn btn-outline btn-sm" onclick="setToday()">วันนี้</button>
           <button class="btn btn-outline btn-sm" onclick="setYesterday()">เมื่อวาน</button>
         </div>
       </div>
 
-      <div class="filter-group">
+      <div class="filter-group filter-full">
         <label>กะการทำงาน (Shift)</label>
         <div class="shift-pills" id="shiftPills">
           <button class="pill" data-shift="ALL" onclick="selectShift('ALL')">ทั้งหมด</button>
-          <button class="pill" data-shift="MORNING" onclick="selectShift('MORNING')">☀️ กะเช้า (07:00–19:00)</button>
-          <button class="pill" data-shift="NIGHT" onclick="selectShift('NIGHT')">🌙 กะดึก (19:00–07:00)</button>
+          <button class="pill" data-shift="MORNING" onclick="selectShift('MORNING')">☀️ กะเช้า</button>
+          <button class="pill" data-shift="NIGHT" onclick="selectShift('NIGHT')">🌙 กะดึก</button>
         </div>
       </div>
 
@@ -1013,6 +1172,9 @@
       </div>
     </div>
   </div>
+
+  <!-- Mobile Floating Action Button -->
+  <button class="mobile-fab" onclick="openCreateModal()">+ แจ้งปัญหา</button>
 
   <!-- Toast -->
   <div class="toast" id="toast"></div>
